@@ -22,8 +22,8 @@ input{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:12px;marg
 .login-desc{font-size:13px;color:#6b4a1f;text-align:center;margin-bottom:18px}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer}
 .btn-primary{background:#000;color:#fff;margin-top:10px}
-.feed{height:calc(100vh - 108px);overflow-y:scroll;scroll-snap-type:y mandatory;background:#000}
-.video-card{height:calc(100vh - 108px);width:100%;max-width:430px;margin:0 auto;position:relative;scroll-snap-align:start;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.feed{height:calc(100vh - 60px);overflow-y:scroll;scroll-snap-type:y mandatory;background:#000}
+.video-card{height:calc(100vh - 60px);width:100%;max-width:430px;margin:0 auto;position:relative;scroll-snap-align:start;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .video-card>video,.video-card>img{width:100%;height:100%;object-fit:cover;display:block}
 .video-overlay{position:absolute;bottom:0;left:0;right:0;padding:0 78px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:3}
 .side{position:absolute;right:10px;bottom:118px;display:flex;flex-direction:column;gap:12px;align-items:center;z-index:5}
@@ -38,10 +38,10 @@ input{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:12px;marg
 .nav button{background:none;border:none;color:#aaa;font-size:16px;font-weight:600;cursor:pointer}
 .nav button.on{color:#fff}
 .nav-plus{width:48px;height:32px;background:#fff;color:#000;border-radius:8px!important;font-size:24px!important;font-weight:900!important}
-.trend-bar{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;background:rgba(0,0,0,.85);backdrop-filter:blur(5px)}
-.trend-bar button{padding:8px 18px;border-radius:20px;border:1px solid #333;background:#111;color:#aaa;font-size:14px;font-weight:700;cursor:pointer}
-.trend-bar button.on{background:#fff;color:#000;border-color:#fff}
-.trend-badge{position:absolute;top:56px;left:12px;z-index:6;background:#fe2c55;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.rec-top{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:20px;z-index:10;font-weight:800;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.rec-top span{color:#aaa;cursor:pointer;padding:4px 8px}
+.rec-top span.on{color:#fff;border-bottom:3px solid #fff}
+.rec-badge{position:absolute;top:44px;left:12px;z-index:6;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
 .profile{background:#fff;color:#000;min-height:calc(100vh - 60px);padding-bottom:20px}
 .profile-top{background:linear-gradient(180deg,#4a90e2,#7ab8ff 60%,#fff);padding:16px;color:#fff;position:relative}
 .prof-avatar-wrap{position:relative;cursor:pointer}
@@ -92,10 +92,10 @@ input{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:12px;marg
 <body>
 <div id="loginPage" class="login-page"><div class="login-container"><div style="text-align:center;margin-bottom:20px"><div class="logo-circle">👨‍👩‍👧‍👦</div><div class="logo">Туыс-Туған</div><div class="subtitle">Сүйікті адамдармен байланыста бол</div></div><div class="login-card"><div class="login-title">Қош келдіңіз!</div><p class="login-desc">Отбасыңызбен бірге естеліктерді бөлісіңіз</p><div class="welcome-box"><div style="font-size:52px">👨‍👩‍👧‍👦 🍲 🫖</div><b>Отбасы • Дастархан • Естелік</b></div><input id="myName" placeholder="Атыңды жаз (мысалы: Ержан)"><input id="myCode" placeholder="Құпия кодты жаз"><button class="btn btn-primary" onclick="kiru()">КІРУ →</button><p id="errorMsg" style="color:red;text-align:center;font-size:13px"></p></div></div></div>
 <div id="appPage" class="hide">
-<div id="p1"><div class="trend-bar"><button id="trendBtnAll" class="on" onclick="setTrendMode('all')">Барлығы</button><button id="trendBtnTrend" onclick="setTrendMode('trend')">🔥 Тренд 24 сағат</button></div><div class="feed" id="feed"></div></div>
+<div id="p1"><div class="feed" id="feed"></div></div>
 <div id="p2" class="hide"><div class="chat-page"><h2>Хаттар 💬</h2><div class="id-box"><p style="font-size:13px;color:#664d03">Сенің ID-ң - осыны туысыңа жібер:</p><b id="myIdBox" style="font-size:28px;letter-spacing:2px">T-0000</b><br><button onclick="copyMyId()" style="margin-top:6px;padding:8px 16px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:bold">📋 ID-ді көшіру</button></div><button class="add-btn" onclick="showAddPerson()">➕ Туыс қосу (ID арқылы)</button><div id="addPersonBox" class="hide" style="border:1px solid #eee;border-radius:14px;padding:12px"><p style="font-size:13px;color:#666">Туысыңның ID-сін жаз, мысалы: <b>T-4821</b></p><input id="newPersonId" placeholder="ID жаз: T-4821"><input id="newPersonDesc" placeholder="Аты: Ерсін, Апам, Ағам"><button class="add-btn2" onclick="addPersonById()">✅ ID арқылы қосу</button></div><div id="chatList"></div><p id="noChat" style="text-align:center;color:#999;padding:20px">Әлі ешкім жоқ</p></div></div>
 <div id="pUpload" class="hide"><div style="background:#fff;color:#000;min-height:calc(100vh - 60px);padding:20px;text-align:center"><h2>➕ Жаңа видео</h2><p style="font-size:13px;color:#888">50МБ-ға дейін, превью автоматты жасалады ✅</p><input id="postText" placeholder="Сипаттама жаз..." style="margin-top:16px;text-align:center"><label style="display:block;padding:20px;background:#f5f5f5;border:2px dashed #ccc;border-radius:14px;margin:12px 0;cursor:pointer">📷 Сурет / 🎬 Видео таңдау<input type="file" id="postFile" accept="image/*,video/*" style="display:none"></label><p id="fileInfo" style="font-size:13px;color:gray"></p><div id="preview"></div><div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div><p id="progressText" style="font-size:13px;color:#666"></p><button id="publishBtn" onclick="postJasau()" style="width:200px;padding:15px;background:#fe2c55;color:#fff;border:none;border-radius:30px;font-size:18px;font-weight:bold;margin:12px auto;display:block">✦ Жариялау</button><p id="postMsg" style="color:green"></p><p id="uploadErr" style="color:red;font-size:13px"></p></div></div>
-<div id="p3" class="hide"><div class="profile"><div class="profile-top"><div class="dots" onclick="toggleMenu(event)">⋮</div><div id="hiddenMenu" class="hidden-menu hide"><div onclick="alert('Нұсқа: 5.2 - тренд бар')">ℹ️ Нұсқа туралы</div><div onclick="alert('Шақыру коды: TUGAN-2027')">🔑 Шақыру коды</div><div onclick="fixMyId()" style="color:#E6A800;font-weight:700">🔄 ID-ді жаңарту</div><div onclick="shigu()">🚪 Шығу</div></div><div style="display:flex;gap:14px;align-items:center"><div class="prof-avatar-wrap" onclick="document.getElementById('avatarInput').click()"><img id="myAvatar" src="" class="prof-avatar"><div class="prof-add">📷<span>Аватар қосу</span></div></div><div><h2 id="profName" style="font-size:28px">Ержан</h2><p>ID: <b id="myId">T-0000</b></p><button onclick="copyMyId()" style="padding:6px 12px;background:rgba(0,0,0,.15);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:bold">📋 ID-ді көшіру</button></div><input type="file" id="avatarInput" accept="image/*" style="display:none"></div><div class="profile-stats"><div class="stat" onclick="openPeople('likes')"><b id="cntLikes">0</b><span>Лайк</span></div><div class="stat" onclick="openPeople('following')"><b id="cntFollowing">0</b><span>Жазылым</span></div><div class="stat" onclick="openPeople('followers')"><b id="cntFollowers">0</b><span>Оқырман</span></div><div class="stat" onclick="openPeople('friends')"><b id="cntFriends">0</b><span>Дос</span></div><button class="edit-btn" onclick="editProfile()">Өңдеу</button></div><p id="bioText" style="color:#333;padding:12px 4px">Өзім туралы...</p></div><div class="tabs"><span class="tab active" onclick="setTab('all',this)">Барлығы</span><span class="tab" onclick="setTab('saved',this)">⭐ Сақталған</span><span class="tab" onclick="setTab('liked',this)">❤️ Ұнаған</span></div><div id="myPosts" class="grid3" style="margin-top:8px"></div><p id="noPost" style="text-align:center;color:#999;padding:20px">Әлі пост жоқ</p></div></div>
+<div id="p3" class="hide"><div class="profile"><div class="profile-top"><div class="dots" onclick="toggleMenu(event)">⋮</div><div id="hiddenMenu" class="hidden-menu hide"><div onclick="alert('Нұсқа: 5.3 - Рек бар')">ℹ️ Нұсқа туралы</div><div onclick="alert('Шақыру коды: TUGAN-2027')">🔑 Шақыру коды</div><div onclick="fixMyId()" style="color:#E6A800;font-weight:700">🔄 ID-ді жаңарту</div><div onclick="shigu()">🚪 Шығу</div></div><div style="display:flex;gap:14px;align-items:center"><div class="prof-avatar-wrap" onclick="document.getElementById('avatarInput').click()"><img id="myAvatar" src="" class="prof-avatar"><div class="prof-add">📷<span>Аватар қосу</span></div></div><div><h2 id="profName" style="font-size:28px">Ержан</h2><p>ID: <b id="myId">T-0000</b></p><button onclick="copyMyId()" style="padding:6px 12px;background:rgba(0,0,0,.15);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:bold">📋 ID-ді көшіру</button></div><input type="file" id="avatarInput" accept="image/*" style="display:none"></div><div class="profile-stats"><div class="stat" onclick="openPeople('likes')"><b id="cntLikes">0</b><span>Лайк</span></div><div class="stat" onclick="openPeople('following')"><b id="cntFollowing">0</b><span>Жазылым</span></div><div class="stat" onclick="openPeople('followers')"><b id="cntFollowers">0</b><span>Оқырман</span></div><div class="stat" onclick="openPeople('friends')"><b id="cntFriends">0</b><span>Дос</span></div><button class="edit-btn" onclick="editProfile()">Өңдеу</button></div><p id="bioText" style="color:#333;padding:12px 4px">Өзім туралы...</p></div><div class="tabs"><span class="tab active" onclick="setTab('all',this)">Барлығы</span><span class="tab" onclick="setTab('saved',this)">⭐ Сақталған</span><span class="tab" onclick="setTab('liked',this)">❤️ Ұнаған</span></div><div id="myPosts" class="grid3" style="margin-top:8px"></div><p id="noPost" style="text-align:center;color:#999;padding:20px">Әлі пост жоқ</p></div></div>
 <div class="nav"><button id="n1" class="on" onclick="bet(1)">Басты</button><button id="n2" onclick="bet(2)">Достар</button><button class="nav-plus" onclick="bet(0)">+</button><button onclick="bet(2)">Хаттар</button><button id="n3" onclick="bet(3)">Мен</button></div>
 </div>
 <div id="chatView" class="chat-view hide"><div class="chat-header"><span onclick="closeChat()" style="font-size:24px;cursor:pointer">←</span><img id="chatAvatar" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"><div style="flex:1"><b id="chatViewName">Адам</b><p style="font-size:12px;color:#22c55e">● желіде</p><p id="chatDebug" style="font-size:10px;color:#999"></p></div><span onclick="deletePerson()" style="font-size:20px;cursor:pointer">🗑️</span></div><div id="chatMsgs" class="chat-msgs"></div><div class="chat-input-bar"><input id="chatInput" placeholder="Хат жаз..." onkeydown="if(event.key==='Enter') sendChat()"><button class="send-btn" onclick="sendChat()">➤</button></div></div>
@@ -171,12 +171,48 @@ function openComments(id){currentCommentId=id; document.getElementById('commentS
 function closeComments(){document.getElementById('commentSheet').classList.add('hide'); currentCommentId=null;}
 function loadComments(){if(!db||!currentCommentId) return; db.collection(COMM).where('postId','==',currentCommentId).get().then(function(s){var arr=[]; s.forEach(function(d){arr.push(d.data())}); arr.sort(function(a,b){return (a.ts||0)-(b.ts||0)}); var h=''; if(!arr.length) h='<p style="color:#999;text-align:center">Әлі комментарий жоқ</p>'; arr.forEach(function(c){h+='<div class="comment-row"><img src="'+av(c.from)+'" style="width:32px;height:32px;border-radius:50%"><div><b>'+c.from+'</b><p>'+(c.text||'')+'</p></div></div>';}); document.getElementById('commentList').innerHTML=h;});}
 function addComment(){var inp=document.getElementById('commentInput'); var v=inp.value.trim(); if(!v||!currentCommentId) return; inp.value=''; if(db) db.collection(COMM).add({postId:currentCommentId,from:myName,text:v,ts:Date.now()}).then(function(){loadComments(); loadCommentCounts();});}
-var trendMode='all';
+// --- РЕК АЛГОРИТМІ - ТикТок сияқты ---
+var recMode='rec'; // rec = Сен үшін / Рек, following = Жазылымдар
 var commentCounts={};
-function trendScore(p){var c=commentCounts[p.id]||0; return (p.likes||0)*2 + c*3;}
-function loadCommentCounts(){if(!db) return; db.collection(COMM).get().then(function(s){var m={}; s.forEach(function(d){var pid=d.data().postId; if(pid) m[pid]=(m[pid]||0)+1;}); commentCounts=m; if(trendMode==='trend') render();});}
-function setTrendMode(m){trendMode=m; document.getElementById('trendBtnAll').classList.toggle('on',m==='all'); document.getElementById('trendBtnTrend').classList.toggle('on',m==='trend'); if(m==='trend') loadCommentCounts(); var f=document.getElementById('feed'); if(f) f.scrollTop=0; render();}
-function getFeedPosts(){if(trendMode!=='trend') return posts; var dayAgo=Date.now()-24*60*60*1000; var list=posts.filter(function(p){return (p.ts||0)>=dayAgo;}); list.sort(function(a,b){return trendScore(b)-trendScore(a);}); return list;}
+var recSeed={};
+function loadCommentCounts(){if(!db) return; db.collection(COMM).get().then(function(s){var m={}; s.forEach(function(d){var pid=d.data().postId; if(pid) m[pid]=(m[pid]||0)+1;}); commentCounts=m; render();});}
+function recScore(p){
+  var now=Date.now();
+  var ageH=(now-(p.ts||now))/3600000;
+  var c=commentCounts[p.id]||0;
+  var base=(p.likes||0)*2 + c*3;
+  var fresh=1;
+  if(ageH<1) fresh=2.0;
+  else if(ageH<6) fresh=1.5;
+  else if(ageH<24) fresh=1.2;
+  else if(ageH<72) fresh=0.7;
+  else fresh=0.35;
+  var followBonus=isFollowing(p.author)?8:0;
+  var myBonus=(p.author===myName)?-5:0;
+  if(!recSeed[p.id]) recSeed[p.id]=Math.random()*6;
+  return base*fresh + followBonus + myBonus + recSeed[p.id];
+}
+function getFeedPosts(){
+  if(recMode==='following'){
+    return posts.filter(function(p){return isFollowing(p.author)||p.author===myName;}).sort(function(a,b){return b.ts-a.ts;});
+  }
+  // РЕК: жоғары ұпайлылар жоғары, бірақ әр кірген сайын сәл араласады
+  var list=posts.slice();
+  list.sort(function(a,b){return recScore(b)-recScore(a);});
+  // Әр 4-ші видеоға жаңа видеоны араластырамыз - жаңадан салғандар да рекке шығуы үшін
+  var fresh=posts.filter(function(p){return (Date.now()-(p.ts||0))<6*3600000;}).sort(function(a,b){return b.ts-a.ts;});
+  fresh.forEach(function(fp,idx){
+    var pos=Math.min(list.length-1, 3+idx*4);
+    var oldIdx=list.indexOf(fp);
+    if(oldIdx>pos){ list.splice(oldIdx,1); list.splice(pos,0,fp); }
+  });
+  return list;
+}
+function setRecMode(m){
+  recMode=m;
+  var f=document.getElementById('feed'); if(f) f.scrollTop=0;
+  render();
+}
 function compressImage(dataUrl,cb){var img=new Image(); img.onload=function(){var c=document.createElement('canvas'); var max=900; var w=img.width,h=img.height; if(w>max){h=h*max/w; w=max;} c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.65));}; img.src=dataUrl;}
 function makeVideoThumb(dataUrl,cb){
   var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src=dataUrl;
@@ -204,20 +240,18 @@ function render(){
 var feedPosts=getFeedPosts();
 var h='';
 if(feedPosts.length===0){
-  if(trendMode==='trend') h='<div style="height:calc(100vh - 108px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center"><div style="font-size:70px">🔥</div><h2>Әлі тренд жоқ</h2><p style="color:#aaa;margin-top:8px">Соңғы 24 сағатта видео жоқ. Бірінші болып сал!</p></div>';
-  else h='<div style="height:calc(100vh - 108px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center"><div style="font-size:70px">🎬</div><h2>Әлі видео жоқ</h2><p style="color:#aaa;margin-top:8px">+ басып бірінші видео сал</p></div>';
+  if(recMode==='following') h='<div style="height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center"><div style="font-size:70px">👥</div><h2>Жазылымда видео жоқ</h2><p style="color:#aaa;margin-top:8px">Алдымен біреуге жазыл</p></div>';
+  else h='<div style="height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center"><div style="font-size:70px">🎬</div><h2>Әлі видео жоқ</h2><p style="color:#aaa;margin-top:8px">+ басып бірінші видео сал</p></div>';
 }
-feedPosts.forEach(function(p,idx){
+feedPosts.forEach(function(p){
 var isL=likedIds.indexOf(p.id)>=0, isS=savedIds.indexOf(p.id)>=0;
 var media='';
 if(p.type==='video'){
   if(p.media){media='<video src="'+p.media+'" loop muted playsinline preload="metadata" '+(p.thumb?'poster="'+p.thumb+'"':'')+' onclick="if(this.paused){this.play();this.muted=false}else this.pause()"></video><div class="play-center">▶</div>';}
   else if(p.thumb){media='<img src="'+p.thumb+'" onclick="openModalById(\''+p.id+'\')"><div class="play-center">▶</div>';}
   else {media='<div style="color:#fff;text-align:center">⏳ Видео жүктелуде...</div>';}
-} else {media='<img src="'+p.media+'" onclick="openModalById(\''+p.id+'\')">';}
-var badge='';
-if(trendMode==='trend'){ badge='<div class="trend-badge">🔥 №'+(idx+1)+' ТРЕНД • '+(commentCounts[p.id]||0)+' пікір</div>'; }
-h+='<div class="video-card">'+badge+media+'<div class="side"><img class="side-avatar" src="'+av(p.author)+'" onclick="openOther(\''+p.author+'\')"><div class="side-btn '+(isL?'liked':'')+'" onclick="toggleLike(\''+p.id+'\','+p.likes+')">❤️</div><div class="side-count">'+p.likes+'</div><div class="side-btn" onclick="openComments(\''+p.id+'\')">💬</div><div class="side-btn '+(isS?'saved':'')+'" onclick="toggleSave(\''+p.id+'\',this)">⭐</div></div><div class="video-overlay" onclick="openOther(\''+p.author+'\')"><b>@'+p.author+' • '+idOf(p.author)+'</b><p>'+(p.text||'')+'</p></div></div>';});
+} else {media='<img src="'+p.media+'" onclick="openModalById(\''+p.id+'')">';}
+h+='<div class="video-card"><div class="rec-top"><span class="'+(recMode==='following'?'on':'')+'" onclick="event.stopPropagation();setRecMode(\'following\')">Жазылымдар</span><span class="'+(recMode==='rec'?'on':'')+'" onclick="event.stopPropagation();setRecMode(\'rec\')">Сен үшін • Рек ✨</span></div><div class="rec-badge">✨ Рек</div>'+media+'<div class="side"><img class="side-avatar" src="'+av(p.author)+'" onclick="openOther(\''+p.author+'\')"><div class="side-btn '+(isL?'liked':'')+'" onclick="toggleLike(\''+p.id+'\','+p.likes+')">❤️</div><div class="side-count">'+p.likes+'</div><div class="side-btn" onclick="openComments(\''+p.id+'\')">💬</div><div class="side-btn '+(isS?'saved':'')+'" onclick="toggleSave(\''+p.id+'\',this)">⭐</div></div><div class="video-overlay" onclick="openOther(\''+p.author+'\')"><b>@'+p.author+' • '+idOf(p.author)+'</b><p>'+(p.text||'')+'</p></div></div>';});
 document.getElementById('feed').innerHTML=h;
 var list=[]; if(currentTab==='all') list=posts.filter(function(p){return p.author===myName}); if(currentTab==='saved') list=posts.filter(function(p){return savedIds.indexOf(p.id)>=0}); if(currentTab==='liked') list=posts.filter(function(p){return likedIds.indexOf(p.id)>=0});
 var my=''; list.forEach(function(p){my+='<div onclick="openModalById(\''+p.id+'\')">'+gridThumb(p)+'</div>';});
@@ -236,4 +270,4 @@ function bet(n){['p1','p2','pUpload','p3'].forEach(function(id){document.getElem
 function shigu(){if(!confirm('Шығу керек пе?')) return; localStorage.removeItem('tuys_name'); location.reload();}
 </script>
 </body>
-</html>
+  </html>
