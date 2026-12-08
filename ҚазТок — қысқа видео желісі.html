@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ҚазТок — қысқа видео желісі</title>
+<meta name="claude:search" content="ҚазТок — Douyin және TikTok сияқты қысқа видео әлеуметтік желісі қазақ тілінде. Тігінен айналдыратын лента, ұнату, пікір, бөлісу, жазылу, іздеу, видео жүктеу, хабарлар және профиль бар. Қараңғы тақырыпты мобильді қолданба.">
+<style>
+:root{color-scheme:dark;--ac:#fe2c55;--cy:#25f4ee;--card:#1c1c1e;--ln:#2c2c2e;--mu:#9a9a9f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#000;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+#app{position:relative;max-width:480px;height:100%;margin:0 auto;background:#000;overflow:hidden}
+.pg{position:absolute;inset:0 0 56px 0;display:none;overflow-y:auto}.pg.on{display:block}
+#feed.on{display:block;overflow-y:scroll;scroll-snap-type:y mandatory}
+.v{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.bg,.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6))}
+.em{position:absolute;left:50%;top:38%;font-size:110px;transform:translate(-50%,-50%);animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-50%,-60%) scale(1.1) rotate(6deg)}}
+@keyframes pr{to{width:100%}}
+.v:not(.act) *,.v.paused *{animation-play-state:paused!important}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;width:0;background:#fff;animation:pr 14s linear infinite}
+.side{position:absolute;right:8px;bottom:70px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.side button{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:600;text-shadow:0 1px 3px #0008}
+.side .ic{font-size:32px;line-height:1}
+.liked .ic{color:var(--ac)}.saved .ic{color:#ffc83d}
+.av{position:relative;width:48px;height:48px;border-radius:50%;background:#333;border:2px solid #fff;font-size:26px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.fb{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--ac);font-size:14px;line-height:20px;font-weight:800;color:#fff}
+.isf .fb{background:#fff;color:var(--ac)}
+.disc{width:44px;height:44px;border-radius:50%;background:conic-gradient(#222,#555,#222,#555,#222);border:8px solid #111;animation:sp 4s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.info{position:absolute;left:12px;right:80px;bottom:16px;text-shadow:0 1px 3px #0009}.info b{font-size:16px}.info p{margin:4px 0}
+.top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:700}
+.top .t{opacity:.6;font-size:17px;padding:4px 2px}.top .t.on{opacity:1;border-bottom:2px solid #fff}
+.top .r{position:absolute;right:12px;font-size:22px}.top .l{position:absolute;left:12px;font-size:22px}
+.pp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:70px;opacity:0;pointer-events:none;transition:opacity .2s}.paused .pp{opacity:.8}
+.hb{position:absolute;font-size:90px;pointer-events:none;animation:hb .8s ease-out forwards}
+@keyframes hb{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-120%) scale(1.3);opacity:0}}
+nav{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;background:#000;border-top:1px solid var(--ln);z-index:10}
+nav button{flex:1;font-size:11px;color:var(--mu);position:relative}nav button.on{color:#fff}nav .n{display:block;font-size:22px}
+nav .plus{display:flex;align-items:center;justify-content:center}nav .plus span{width:44px;height:30px;border-radius:9px;background:#fff;color:#000;font-size:24px;font-weight:800;box-shadow:-3px 0 var(--cy),3px 0 var(--ac)}
+.bd{position:absolute;top:4px;left:56%;background:var(--ac);color:#fff;border-radius:9px;min-width:18px;font-size:11px;padding:0 5px;line-height:18px}
+.wrap{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 20px}
+h2{margin:0 0 12px;font-size:20px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--card);outline:none}
+.btn{width:100%;padding:13px;border-radius:12px;background:var(--ac);font-weight:700}.btn.s{background:var(--card);border:1px solid var(--ln)}.btn.sm{width:auto;padding:8px 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{padding:7px 13px;border-radius:18px;background:var(--card);border:1px solid var(--ln);font-size:14px}.chip.on{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.gi{position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;border-radius:4px}
+.gi small{position:absolute;left:5px;bottom:4px;font-size:12px;text-shadow:0 1px 2px #000}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln)}.row .a{width:46px;height:46px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:24px}.row div.x{flex:1;min-width:0}.row small{color:var(--mu)}
+.prev{height:260px;border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:10px}.prev video{width:100%;height:100%;object-fit:cover}
+.pf{text-align:center}.pf .big{width:90px;height:90px;border-radius:50%;background:var(--card);margin:6px auto;font-size:48px;display:flex;align-items:center;justify-content:center}
+.st{display:flex;justify-content:center;gap:28px;margin:12px 0}.st b{display:block;font-size:18px}.st span{color:var(--mu);font-size:13px}
+.tabs{display:flex;border-bottom:1px solid var(--ln);margin:12px 0 4px}.tabs button{flex:1;padding:10px;color:var(--mu)}.tabs .on{color:#fff;border-bottom:2px solid #fff}
+#ov{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:30;display:none;align-items:flex-end}#ov.on{display:flex}
+#sheet{width:100%;max-height:72%;overflow-y:auto;background:#161618;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#sheet h3{margin:0 0 10px;text-align:center;font-size:15px}
+.cm{display:flex;gap:10px;padding:8px 0}.cm .a{width:34px;height:34px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}.cm div{flex:1}.cm small{color:var(--mu)}.cm button{color:var(--mu);font-size:13px}.cm .lk{color:var(--ac)}
+.send{display:flex;gap:8px;margin-top:8px}.send button{background:var(--ac);border-radius:12px;padding:0 16px;font-weight:700}
+.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:12px}.shg a,.shg button{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none}.shg i{font-style:normal;width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:24px}
+.bub{max-width:78%;padding:8px 12px;border-radius:14px;margin:5px 0;background:var(--card)}.bub.me{margin-left:auto;background:var(--ac)}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#fffe;color:#000;padding:9px 16px;border-radius:20px;font-weight:600;z-index:50;display:none;max-width:90%;text-align:center}
+.emp{text-align:center;color:var(--mu);padding:60px 20px}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="toast"></div>
+<div class="pg on" id="feed"></div>
+<div class="pg" id="disc"><div class="wrap"><h2>🔍 Табу</h2><input id="q" placeholder="Видео, қолданушы немесе хэштег іздеу"><div class="chips" id="tags"></div><div class="grid" id="dg"></div></div></div>
+<div class="pg" id="up"><div class="wrap"><h2>➕ Жаңа видео</h2>
+<div class="prev" id="pv" style="background:#222">🎬</div>
+<label class="btn s" style="display:block;text-align:center;margin-bottom:10px">📁 Телефоннан видео таңдау<input type="file" id="file" accept="video/*" hidden></label>
+<div style="color:var(--mu);font-size:13px">Видео таңдамасаңыз, фонды таңдаңыз:</div>
+<div class="chips" id="sc"></div>
+<textarea id="cap" rows="3" placeholder="Сипаттама жазыңыз... #қазақстан"></textarea>
+<select id="mus" style="margin:10px 0"><option>Қазақ күйі — Dombra remix</option><option>Алатау — Lo-fi</option><option>Дала биі — Beat</option><option>Түпнұсқа дыбыс</option></select>
+<button class="btn" id="pub">🚀 Жариялау</button></div></div>
+<div class="pg" id="inb"><div class="wrap"><h2>💬 Хабарлар</h2><div id="nt"></div><h2 style="margin-top:18px">Чаттар</h2><div id="ch"></div></div></div>
+<div class="pg" id="me"><div class="wrap pf" id="pf"></div></div>
+<nav>
+<button data-p="feed" class="on"><span class="n">🏠</span>Басты бет</button>
+<button data-p="disc"><span class="n">🔍</span>Табу</button>
+<button data-p="up" class="plus"><span>+</span></button>
+<button data-p="inb"><span class="n">💬</span>Хабарлар<b class="bd" id="bd">3</b></button>
+<button data-p="me"><span class="n">👤</span>Профиль</button>
+</nav>
+<div id="ov"><div id="sheet"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const G=['linear-gradient(160deg,#ff5f6d,#ffc371)','linear-gradient(160deg,#4776e6,#8e54e9)','linear-gradient(160deg,#11998e,#38ef7d)','linear-gradient(160deg,#f7971e,#ffd200)','linear-gradient(160deg,#ee0979,#ff6a00)','linear-gradient(160deg,#134e5e,#71b280)','linear-gradient(160deg,#654ea3,#eaafc8)','linear-gradient(160deg,#0f2027,#2c5364)'];
+const B=[
+{id:'a1',u:'aigerim_k',a:'👩',e:'🏔️',g:0,l:12400,c:342,m:'Қазақ күйі — Dombra remix',t:'Алматы таңы 🌄 Көк төбеден көрініс #алматы #қазақстан'},
+{id:'a2',u:'dana.dance',a:'💃',e:'💃',g:4,l:48200,c:1210,m:'Дала биі — Beat',t:'Жаңа би челленджі! Қайталап көріңіз 🔥 #би #челлендж'},
+{id:'a3',u:'almaty_eats',a:'🍴',e:'🍲',g:3,l:9300,c:187,m:'Алатау — Lo-fi',t:'Бешбармақ рецепті — үйде жасаймыз 😋 #тағам #бешбармақ'},
+{id:'a4',u:'steppe_rider',a:'🏇',e:'🐎',g:2,l:30100,c:640,m:'Қазақ күйі — Dombra remix',t:'Дала мен жылқы — еркіндік 🐎 #қазақстан #жылқы'},
+{id:'a5',u:'kokshe_travel',a:'🧳',e:'🏞️',g:1,l:21700,c:455,m:'Түпнұсқа дыбыс',t:'Бурабай — Қазақстанның інжу-маржаны ✨ #саяхат #бурабай'},
+{id:'a6',u:'astana_tech',a:'💻',e:'🤖',g:7,l:7800,c:96,m:'Алатау — Lo-fi',t:'3 минутта сайт жасау — жасанды интеллект көмегімен #технология'},
+{id:'a7',u:'nurlan.vlog',a:'🎬',e:'🌆',g:6,l:15600,c:278,m:'Дала биі — Beat',t:'Астанада бір күн — влог 🌆 #астана #влог'},
+{id:'a8',u:'baurzhan.fit',a:'💪',e:'🏋️',g:5,l:5400,c:63,m:'Түпнұсқа дыбыс',t:'Таңғы жаттығу — 10 минут 💪 #спорт #жаттығу'}];
+const SEED=[['aibek','Керемет! 🔥'],['madina_s','Қайда түсірдіңіз?'],['erlan','Өте әдемі екен 😍'],['zhanar','Рахмет, ұнады! 👏'],['dias.kz','Жалғасын күтеміз!']];
+const BOT=['Сәлем! Қалайсың? 😊','Рахмет! 🙌','Жақсы идея!','Кейін жазамын 👍','Ха-ха, керемет 😂'];
+const CH=[{u:'dana.dance',a:'💃'},{u:'nurlan.vlog',a:'🎬'},{u:'aigerim_k',a:'👩'}];
+const NT=[['dana.dance','бейнеңізді ұнатты ♥','2 мин бұрын'],['aigerim_k','сізге жазылды','1 сағат бұрын'],['steppe_rider','пікір қалдырды: «Тамаша!»','3 сағат бұрын']];
+const TAGS=['#қазақстан','#алматы','#би','#тағам','#саяхат','#астана','#спорт'];
+const def={liked:{},saved:{},fol:{},cm:{},lc:{},my:[],name:'Мен',bio:'Қазақстан 🇰🇿 | ҚазТок қолданушысы',chat:{},tab:'foryou'};
+let S=Object.assign({},def),mute=true,pick=0,fileURL=null,cur=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem('kaztok')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kaztok',JSON.stringify(S))}catch(e){}};
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+' мың':String(n);
+const all=()=>S.my.concat(B);
+const byId=id=>all().find(v=>v.id===id);
+const cnt=(v,k)=>(k==='l'?v.l+(S.liked[v.id]?1:0):v.c+(S.cm[v.id]||[]).length);
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
+function sheet(h){$('#sheet').innerHTML=h;$('#ov').classList.add('on')}
+function closeSheet(){$('#ov').classList.remove('on');cur=null}
+$('#ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
+
+/* ЛЕНТА */
+function vHTML(v){const fo=S.fol[v.u];
+const media=v.src&&fileURL&&v.src===fileURL||v.src?`<video src="${v.src}" loop playsinline ${mute?'muted':''}></video>`:`<div class="em">${v.e}</div>`;
+return `<section class="v" data-id="${v.id}"><div class="bg" style="background:${G[v.g]}"></div>${media}
+<div class="top-sp"></div><div class="pp">▶</div>
+<div class="side">
+<div class="av ${fo?'isf':''}" data-u="${esc(v.u)}">${v.a}${v.u==='me'?'':`<button class="fb" data-a="fo">${fo?'✓':'+'}</button>`}</div>
+<button data-a="lk" class="${S.liked[v.id]?'liked':''}"><span class="ic">♥</span><span class="n">${fmt(cnt(v,'l'))}</span></button>
+<button data-a="cm"><span class="ic">💬</span><span class="cn">${cnt(v,'c')}</span></button>
+<button data-a="sv" class="${S.saved[v.id]?'saved':''}"><span class="ic">${S.saved[v.id]?'★':'☆'}</span>Сақтау</button>
+<button data-a="sh"><span class="ic">↗</span>Бөлісу</button>
+<div class="disc"></div></div>
+<div class="info"><b>@${esc(v.u)}</b><p>${esc(v.t)}</p><div>🎵 ${esc(v.m)}</div></div>
+<div class="prog"><i></i></div></section>`}
+function renderFeed(){
+let l=S.tab==='fol'?all().filter(v=>S.fol[v.u]):all();
+$('#feed').innerHTML=`<div class="top"><button class="l" data-a="mu">${mute?'🔇':'🔊'}</button><button class="t ${S.tab==='fol'?'on':''}" data-a="tfol">Жазылым</button><button class="t ${S.tab==='foryou'?'on':''}" data-a="tfy">Сізге</button><button class="r" data-a="srch">🔍</button></div>`+
+(l.length?l.map(vHTML).join(''):`<div class="emp" style="height:100%;padding-top:35%">👥<br><br>Әзірге ешкімге жазылмадыңыз.<br>«Сізге» бөлімінде + батырмасын басыңыз.</div>`);
+$('#feed').scrollTop=0;observe()}
+let io;function observe(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target,vd=s.querySelector('video');
+if(e.isIntersecting){document.querySelectorAll('.v.act').forEach(x=>x.classList.remove('act'));s.classList.add('act');s.classList.remove('paused');if(vd){vd.muted=mute;vd.play().catch(()=>{})}}
+else{s.classList.remove('act');if(vd){vd.pause();vd.currentTime=0}}}),{root:$('#feed'),threshold:.65});
+document.querySelectorAll('.v').forEach(s=>io.observe(s))}
+function togglePlay(s){const vd=s.querySelector('video');s.classList.toggle('paused');if(vd){s.classList.contains('paused')?vd.pause():vd.play().catch(()=>{})}}
+function refresh(id){const v=byId(id);document.querySelectorAll(`.v[data-id="${id}"]`).forEach(s=>{
+const lk=s.querySelector('[data-a=lk]');lk.classList.toggle('liked',!!S.liked[id]);lk.querySelector('.n').textContent=fmt(cnt(v,'l'));
+s.querySelector('.cn').textContent=cnt(v,'c');const sv=s.querySelector('[data-a=sv]');sv.classList.toggle('saved',!!S.saved[id]);sv.querySelector('.ic').textContent=S.saved[id]?'★':'☆'})}
+function like(id,on){if(on!==undefined&&!!S.liked[id]===on)return;S.liked[id]=!S.liked[id];if(!S.liked[id])delete S.liked[id];save();refresh(id)}
+function burst(s,x,y){const h=document.createElement('div');h.className='hb';h.textContent='❤️';h.style.left=x+'px';h.style.top=y+'px';s.appendChild(h);setTimeout(()=>h.remove(),800)}
+function setFollow(u){S.fol[u]?delete S.fol[u]:S.fol[u]=1;save();toast(S.fol[u]?'✅ @'+u+' жазылдыңыз':'Жазылым тоқтатылды');
+document.querySelectorAll('.v').forEach(s=>{const v=byId(s.dataset.id);if(v&&v.u===u){const a=s.querySelector('.av');a.classList.toggle('isf',!!S.fol[u]);const b=a.querySelector('.fb');if(b)b.textContent=S.fol[u]?'✓':'+'}})}
+let tapT=null;
+$('#feed').addEventListener('click',e=>{const s=e.target.closest('.v'),b=e.target.closest('button');
+const a=b&&b.dataset.a,id=s&&s.dataset.id;
+if(a==='mu'){mute=!mute;b.textContent=mute?'🔇':'🔊';document.querySelectorAll('.v video').forEach(v=>v.muted=mute);toast(mute?'Дыбыс өшірулі':'Дыбыс қосулы');return}
+if(a==='tfy'||a==='tfol'){S.tab=a==='tfy'?'foryou':'fol';save();renderFeed();return}
+if(a==='srch'){go('disc');$('#q').focus();return}
+if(!s)return;
+if(a==='lk'){like(id);return}if(a==='cm'){openCm(id);return}if(a==='sh'){openShare(id);return}
+if(a==='sv'){S.saved[id]=!S.saved[id];if(!S.saved[id])delete S.saved[id];save();refresh(id);toast(S.saved[id]?'★ Сақталды':'Сақтаудан алынды');return}
+if(a==='fo'){setFollow(byId(id).u);return}
+if(e.target.closest('.av')){toast('@'+byId(id).u);return}
+if(e.target.closest('.disc')){toast('🎵 '+byId(id).m);return}
+if(b)return;
+if(tapT){clearTimeout(tapT);tapT=null;const r=s.getBoundingClientRect();like(id,true);burst(s,e.clientX-r.left,e.clientY-r.top)}
+else tapT=setTimeout(()=>{tapT=null;togglePlay(s)},250)});
+
+/* ПІКІРЛЕР */
+function cmList(id){const v=byId(id),seed=SEED.slice(0,3+(id.charCodeAt(1)||0)%3).map((c,i)=>({u:c[0],t:c[1],k:id+'s'+i}));
+return seed.concat((S.cm[id]||[]).map((c,i)=>({u:'me',t:c,k:id+'m'+i})))}
+function openCm(id){cur=id;const l=cmList(id);
+sheet(`<h3>${l.length} пікір</h3><div id="cl">${l.map(c=>`<div class="cm"><div class="a">${c.u==='me'?'🙂':'👤'}</div><div><small>@${esc(c.u==='me'?S.name:c.u)}</small><br>${esc(c.t)}</div><button data-k="${c.k}" class="${S.lc[c.k]?'lk':''}">${S.lc[c.k]?'♥ 1':'♡'}</button></div>`).join('')}</div>
+<div class="send"><input id="ci" placeholder="Пікір қосу..."><button id="cs">Жіберу</button></div>`);
+$('#cs').onclick=()=>{const t=$('#ci').value.trim();if(!t)return toast('Пікір жазыңыз');(S.cm[id]=S.cm[id]||[]).push(t);save();refresh(id);openCm(id);toast('Пікір қосылды ✅')};
+$('#ci').onkeydown=e=>{if(e.key==='Enter')$('#cs').click()};
+$('#cl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S.lc[k]?delete S.lc[k]:S.lc[k]=1;save();b.className=S.lc[k]?'lk':'';b.textContent=S.lc[k]?'♥ 1':'♡'}}
+
+/* БӨЛІСУ */
+function openShare(id){const v=byId(id),txt=encodeURIComponent('ҚазТок: @'+v.u+' — '+v.t),url=encodeURIComponent(location.href);
+sheet(`<h3>Бөлісу</h3><div class="shg">
+<a href="https://wa.me/?text=${txt}%20${url}" target="_blank" rel="noopener"><i>🟢</i>WhatsApp</a>
+<a href="https://t.me/share/url?url=${url}&text=${txt}" target="_blank" rel="noopener"><i>✈️</i>Telegram</a>
+<button id="s1"><i>🔗</i>Сілтеме</button><button id="s2"><i>🔁</i>Репост</button>
+<button id="s3"><i>🔖</i>Сақтау</button><button id="s4"><i>🚫</i>Қызықсыз</button><button id="s5"><i>⚠️</i>Шағым</button><button id="s6"><i>✖</i>Жабу</button></div>`);
+$('#s1').onclick=()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast('🔗 Сілтеме көшірілді'),()=>toast('Сілтемені қолмен көшіріңіз'))}catch(e){toast('Сілтемені қолмен көшіріңіз')}closeSheet()};
+$('#s2').onclick=()=>{closeSheet();toast('🔁 Репост жасалды')};
+$('#s3').onclick=()=>{S.saved[id]=1;save();refresh(id);closeSheet();toast('★ Сақталды')};
+$('#s4').onclick=()=>{closeSheet();toast('Мұндай видео азырақ көрсетіледі')};
+$('#s5').onclick=()=>{closeSheet();toast('Шағым жіберілді. Рахмет!')};
+$('#s6').onclick=closeSheet}
+
+/* НАВИГАЦИЯ */
+function go(p){document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id===p));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+if(p!=='feed')document.querySelectorAll('.v video').forEach(v=>v.pause());else{const a=document.querySelector('.v.act video');a&&a.play().catch(()=>{})}
+if(p==='disc')renderDisc();if(p==='inb'){renderInb();$('#bd').style.display='none'}if(p==='me')renderMe();if(p==='up')renderUp()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function openAt(id){S.tab='foryou';go('feed');renderFeed();const s=document.querySelector(`.v[data-id="${id}"]`);if(s)$('#feed').scrollTop=s.offsetTop}
+
+/* ТАБУ */
+function gi(v){return `<div class="gi" data-id="${v.id}" style="background:${G[v.g]}">${v.e}<small>♥ ${fmt(cnt(v,'l'))}</small></div>`}
+function renderDisc(){const q=$('#q').value.trim().toLowerCase();
+$('#tags').innerHTML=TAGS.map(t=>`<button class="chip ${q===t?'on':''}" data-t="${t}">${t}</button>`).join('');
+const l=all().filter(v=>!q||(v.t+' '+v.u).toLowerCase().includes(q));
+$('#dg').innerHTML=l.length?l.map(gi).join(''):'<div class="emp" style="grid-column:1/4">Ештеңе табылмады 🔎</div>'}
+$('#q').oninput=renderDisc;
+$('#tags').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value=$('#q').value===b.dataset.t?'':b.dataset.t;renderDisc()}};
+$('#dg').onclick=e=>{const g=e.target.closest('.gi');if(g)openAt(g.dataset.id)};
+
+/* ЖҮКТЕУ */
+function renderUp(){$('#sc').innerHTML=G.map((g,i)=>`<button class="chip ${i===pick&&!fileURL?'on':''}" data-i="${i}">${['🏔️','🎶','🌿','☀️','🔥','🌲','💜','🌙'][i]}</button>`).join('');drawPv()}
+function drawPv(){$('#pv').style.background=G[pick];$('#pv').innerHTML=fileURL?`<video src="${fileURL}" controls muted playsinline></video>`:['🏔️','🎶','🌿','☀️','🔥','🌲','💜','🌙'][pick]}
+$('#sc').onclick=e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.i;fileURL=null;$('#file').value='';renderUp()}};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;fileURL=URL.createObjectURL(f);renderUp();toast('🎬 Видео таңдалды')};
+$('#pub').onclick=()=>{const t=$('#cap').value.trim();if(!t)return toast('Сипаттама жазыңыз');
+const E=['🏔️','🎶','🌿','☀️','🔥','🌲','💜','🌙'];
+const v={id:'m'+Date.now(),u:'me',a:'🙂',e:E[pick],g:pick,l:0,c:0,m:$('#mus').value,t:t};if(fileURL)v.src=fileURL;
+S.my.forEach(x=>{}); S.my.unshift(v);
+try{save()}catch(e){}
+$('#cap').value='';fileURL=null;$('#file').value='';toast('🚀 Видео жарияланды!');openAt(v.id)};
+
+/* ХАБАРЛАР */
+function renderInb(){$('#nt').innerHTML=NT.map(n=>`<div class="row"><div class="a">🔔</div><div class="x"><b>@${n[0]}</b> ${n[1]}<br><small>${n[2]}</small></div></div>`).join('');
+$('#ch').innerHTML=CH.map(c=>{const m=S.chat[c.u]||[],last=m.length?m[m.length-1].t:'Сәлем жазыңыз 👋';return `<div class="row" data-u="${c.u}" style="cursor:pointer"><div class="a">${c.a}</div><div class="x"><b>@${c.u}</b><br><small>${esc(last)}</small></div></div>`}).join('')}
+$('#ch').onclick=e=>{const r=e.target.closest('.row');if(r)openChat(r.dataset.u)};
+function openChat(u){const m=S.chat[u]=S.chat[u]||[];
+sheet(`<h3>@${u}</h3><div id="cb">${m.map(x=>`<div class="bub ${x.me?'me':''}">${esc(x.t)}</div>`).join('')||'<div class="emp" style="padding:20px">Әлі хабар жоқ</div>'}</div><div class="send"><input id="mi" placeholder="Хабар жазу..."><button id="ms">➤</button></div>`);
+const send=()=>{const t=$('#mi').value.trim();if(!t)return;m.push({me:1,t});save();openChat(u);setTimeout(()=>{m.push({t:BOT[Math.floor(Math.random()*BOT.length)]});save();if($('#sheet h3')&&$('#sheet h3').textContent==='@'+u)openChat(u);renderInb()},900)};
+$('#ms').onclick=send;$('#mi').onkeydown=e=>{if(e.key==='Enter')send()};$('#mi').focus()}
+
+/* ПРОФИЛЬ */
+let ptab='my';
+function renderMe(){const likes=Object.keys(S.liked).length;
+const l=ptab==='my'?S.my:ptab==='lk'?all().filter(v=>S.liked[v.id]):all().filter(v=>S.saved[v.id]);
+$('#pf').innerHTML=`<div class="big">🙂</div><b style="font-size:18px">${esc(S.name)}</b><div style="color:var(--mu)">@${esc(S.name.toLowerCase().replace(/\s+/g,'_'))}</div><p style="margin:6px 0">${esc(S.bio)}</p>
+<div class="st"><div><b>${Object.keys(S.fol).length}</b><span>Жазылым</span></div><div><b>${S.my.length*12}</b><span>Жазылушы</span></div><div><b>${likes}</b><span>Ұнатты</span></div></div>
+<div style="display:flex;gap:8px"><button class="btn s" id="ed">✏️ Өзгерту</button><button class="btn s" id="shp">↗ Бөлісу</button><button class="btn s" id="rs">🗑</button></div>
+<div class="tabs"><button data-t="my" class="${ptab==='my'?'on':''}">Видеолар</button><button data-t="lk" class="${ptab==='lk'?'on':''}">♥ Ұнатқан</button><button data-t="sv" class="${ptab==='sv'?'on':''}">★ Сақталған</button></div>
+<div class="grid" id="pg">${l.length?l.map(gi).join(''):'<div class="emp" style="grid-column:1/4;padding:40px 0">Мұнда әзірге ештеңе жоқ</div>'}</div>`;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ptab=b.dataset.t;renderMe()});
+$('#pg').onclick=e=>{const g=e.target.closest('.gi');if(g)openAt(g.dataset.id)};
+$('#ed').onclick=()=>{sheet(`<h3>Профильді өзгерту</h3><input id="en" value="${esc(S.name)}" maxlength="24" style="margin-bottom:8px"><input id="eb" value="${esc(S.bio)}" maxlength="80" style="margin-bottom:10px"><button class="btn" id="eo">Сақтау</button>`);
+$('#eo').onclick=()=>{S.name=$('#en').value.trim()||'Мен';S.bio=$('#eb').value.trim();save();closeSheet();renderMe();toast('✅ Профиль жаңартылды')}};
+$('#shp').onclick=()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast('🔗 Сілтеме көшірілді'),()=>toast('Сілтемені қолмен көшіріңіз'))}catch(e){toast('Сілтемені қолмен көшіріңіз')}};
+$('#rs').onclick=()=>{sheet(`<h3>Барлық деректі өшіру керек пе?</h3><button class="btn" id="y" style="margin-bottom:8px">Иә, өшіру</button><button class="btn s" id="n">Жоқ</button>`);
+$('#y').onclick=()=>{S=Object.assign({},def,{liked:{},saved:{},fol:{},cm:{},lc:{},my:[],chat:{}});save();closeSheet();renderFeed();renderMe();toast('Деректер өшірілді')};$('#n').onclick=closeSheet}}
+renderFeed();
+</script>
+</body>
+</html>
