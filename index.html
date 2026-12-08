@@ -7,253 +7,293 @@
 <title>Туыс-Туған — отбасылық желі</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--o:#FF6B35;--o2:#ff9a5c;--gold:#e3a63b;--ink:#3b2417;--mut:#8a6f5e;--card:#fff;--line:#f0dcc9;--soft:#ffe8d9}
-html,body{margin:0;background:#efdfce;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
-#app{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:linear-gradient(#fff6ec,#ffe9d6);padding-bottom:88px;box-shadow:0 0 40px rgba(120,70,30,.18)}
+:root{--o:#FF6B35;--gold:#e3a63b;--ink:#3b2417;--mut:#8a6f5e;--line:#f0dcc9;--soft:#ffe8d9}
+body{margin:0;background:#efdfce;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+#app{max-width:480px;min-height:100vh;margin:0 auto;background:linear-gradient(#fff6ec,#ffe9d6);padding-bottom:90px;box-shadow:0 0 40px rgba(120,70,30,.18)}
 .pg{display:none;padding:0 14px}.pg.on{display:block}
-.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;margin:0 -14px 10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(255,246,236,.92);backdrop-filter:blur(8px)}
-.top h1{margin:0;font-size:24px;flex:1}.top .ib{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:19px}
-.logo{width:34px;height:34px;flex:0 0 34px}
-input,textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--o)}
-.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--o);color:#fff;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(255,107,53,.28)}
-.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}.btn.soft{background:var(--soft);color:var(--o);box-shadow:none}.btn.sm{width:auto;padding:9px 16px;font-size:14px}.btn:disabled{opacity:.5}
-#pg-login{padding-top:calc(24px + env(safe-area-inset-top));text-align:center;position:relative;overflow:hidden}
-#pg-login:before,#pg-login:after{content:"";position:absolute;top:0;bottom:0;width:34px;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='60' viewBox='0 0 48 24' fill='none' stroke='%23e3a63b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M24 3L31 12 24 21 17 12Z'/%3E%3C/svg%3E") repeat-y center/34px}
-#pg-login:before{left:0}#pg-login:after{right:0}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:34px;font-weight:900;color:#a8561c}
-.hero{position:relative;margin:14px auto 6px;width:300px;height:210px}
-.hero .yurt{position:absolute;right:6px;top:4px}.hero .fam{position:absolute;left:0;right:0;bottom:30px;font-size:46px;letter-spacing:-6px}.hero .tbl{position:absolute;left:0;right:0;bottom:0;font-size:34px}
-.login h2{margin:8px 0 4px;font-size:30px}.login p{margin:0 22px 16px;color:var(--mut)}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(120,70,30,.15)}
-.g{font-weight:900;font-size:22px;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:14px 18px}.or:before,.or:after{content:"";flex:1;height:1px;background:#e5cdb8}
-.fine{font-size:12.5px;color:var(--mut);margin:16px 10px 4px}.fine a,.reg a{color:var(--o);font-weight:800;text-decoration:underline}.reg{margin:10px 0 24px}
-.card{position:relative;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(120,70,30,.1);margin-bottom:16px}
-.media{position:relative;aspect-ratio:4/5;background:#f4e3d2;overflow:hidden}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
-.media .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5);pointer-events:none}
-.media .snd{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:16px}
-.ov2{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 12px;color:#fff;background:linear-gradient(transparent,rgba(30,12,0,.72));font-size:14.5px}
-.ov2 b{font-size:16px;display:block}.ov2 small{opacity:.85}.ht{color:#ffd9a8;font-weight:700;cursor:pointer}.card-body .ht{color:var(--o)}
-.acts{display:flex;align-items:center;gap:6px;padding:8px 10px}.acts button{border:0;background:none;font-size:17px;padding:6px 9px;border-radius:12px}.acts button.on{background:var(--soft)}.acts .sp{flex:1}
-.cm{padding:0 14px 12px;font-size:14px;color:var(--mut)}.cm b{color:var(--ink)}.cm a{color:var(--o);font-weight:700;cursor:pointer}
-.empty{text-align:center;color:var(--mut);padding:30px 10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:9px 14px;border-radius:14px;background:#fbe3d0;border:0;font-weight:700;color:var(--ink)}.chip.on{background:var(--o);color:#fff}
-.h3{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px}.h3 h3{margin:0;font-size:20px}.h3 span{color:var(--o);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tile{position:relative;aspect-ratio:3/4.2;border-radius:16px;overflow:hidden;background:#f4e3d2;cursor:pointer;color:#fff}
-.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile .meta{position:absolute;left:0;right:0;bottom:0;padding:18px 7px 6px;font-size:11.5px;font-weight:700;background:linear-gradient(transparent,rgba(30,12,0,.75))}
-.tile .dur{position:absolute;right:7px;top:7px;font-size:11px;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:8px}
-.pv{position:relative;aspect-ratio:16/10;border-radius:20px;background:#f4e3d2;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center}
-.pv img,.pv video{width:100%;height:100%;object-fit:cover}.pv .bd{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;border-radius:10px;padding:4px 9px;font-size:12px;font-weight:800}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.two label{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:1.5px dashed #e2b98f;background:#fff;font-weight:800;cursor:pointer}
-.sw{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;margin:8px 0}.sw input[type=text]{border:0;padding:4px;flex:1;background:none}
-.tg{position:relative;width:46px;height:26px;flex:0 0 46px;border-radius:20px;background:#e5d3c3;border:0}.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--o)}.tg.on:after{left:23px}
-h4.s{margin:16px 0 4px;text-align:center;font-size:17px}
-.row{display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #f3e3d3;cursor:pointer}.row:last-child{border:0}
-.av{position:relative;flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;font-weight:800;overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}
-.av.on:after{content:"";position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff}
-.row .nm{display:flex;justify-content:space-between;font-weight:800}.row .nm small{font-weight:600;color:var(--mut)}.row p{margin:2px 0 0;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:8px}.row p span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bdg{background:var(--o);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:800;flex:0 0 auto}
-.list{background:rgba(255,255,255,.7);border-radius:20px;overflow:hidden}
-.room{display:flex;flex-direction:column;height:calc(100vh - 100px)}.msgs{flex:1;overflow:auto;padding:10px;background:#fff3ea;border-radius:16px;display:flex;flex-direction:column;gap:6px}
-.m{max-width:80%;padding:9px 13px;border-radius:16px;background:#fff;align-self:flex-start;word-wrap:break-word}.m.me{background:var(--o);color:#fff;align-self:flex-end}.m small{display:block;font-size:10.5px;opacity:.7;margin-top:2px}
-.sendr{display:flex;gap:8px;margin-top:10px}.sendr button{flex:0 0 auto;width:52px;padding:0}
-.pf{text-align:center}.pf .big{width:92px;height:92px;margin:6px auto;font-size:40px;border-radius:50%;background:linear-gradient(135deg,var(--o2),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;border:3px solid #fff;box-shadow:0 6px 18px rgba(120,70,30,.2);overflow:hidden;cursor:pointer}
-.pf .big img{width:100%;height:100%;object-fit:cover}
-.stats{display:flex;justify-content:space-around;margin:14px 0}.stats b{display:block;font-size:24px}.stats span{color:var(--mut);font-size:13px}
-.tabs{display:flex;gap:8px;margin:14px 0 10px}.tabs button{flex:1;padding:11px 4px;border:0;border-radius:14px;background:rgba(255,255,255,.7);font-weight:800;font-size:13.5px}.tabs button.on{background:#fbd7bd;color:#a8561c}
-.famcard{background:#fff;border-radius:16px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
-#nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#fffaf4;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(120,70,30,.14);z-index:30}
-#nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:6px 8px;border:0;border-radius:16px;background:none;font-size:11.5px;font-weight:700;color:var(--mut)}
-#nav button.on{background:#fbd7bd;color:#a8561c}#nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#nav .up{background:var(--o);color:#fff;border-radius:18px;padding:8px 14px;flex-direction:row;gap:6px}#nav .up.on{background:var(--o)}
-#nav .nb{position:absolute;top:0;right:8px;background:#e11d48;color:#fff;border-radius:10px;font-size:10.5px;padding:0 6px;font-weight:800}
-.ov{position:fixed;inset:0;z-index:60;background:rgba(40,20,5,.5);display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
-.sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:#fffaf4;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.sheet h3{margin:0 0 10px}.sheet .cl{float:right;border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:16px}.sheet label{display:block;margin:10px 0 2px;font-weight:700;color:var(--mut);font-size:13px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#3b2417;color:#fff;padding:10px 16px;border-radius:100px;font-weight:700;z-index:90;display:none;max-width:90vw;text-align:center}
-.cmt-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #f3e3d3}.cmt-row b{flex:0 0 auto}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;margin:0 -14px 10px;padding:12px 14px;background:rgba(255,246,236,.95)}
+.top h1{margin:0;font-size:23px;flex:1}
+input,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:14px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--o)}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--o);color:#fff;font-weight:800;font-size:16px}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.soft{background:var(--soft);color:var(--o)}
+.btn.sm{width:auto;padding:9px 16px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(120,70,30,.05)}
+.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--o);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.mut{color:var(--mut)}.chip{padding:7px 14px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-size:13px}
+.chip.on{background:var(--o);color:#fff;border-color:var(--o)}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:72px;display:none;background:#fff6ec;border-top:1px solid var(--line);z-index:99}
+nav.on{display:flex}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;border:0;background:none;color:#8a6f5e}
+nav button.on{color:var(--o)}nav button i{font-style:normal;font-size:22px}
+.post-img{width:100%;border-radius:14px;max-height:380px;object-fit:cover;margin-top:10px}
+.post-vid{width:100%;border-radius:14px;max-height:380px;margin-top:10px;background:#000}
+.act{display:flex;gap:16px;margin-top:10px}.act button{border:0;background:none;font-size:15px}
+.act button.liked{color:#FF4D6D}
+#toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);background:#3b2417;color:#fff;padding:10px 18px;border-radius:20px;z-index:200;display:none;font-weight:700}
+.login-wrap{padding:28px 20px;text-align:center}
+.login-logo{font-size:64px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;text-align:left;margin-top:16px}
+.badge{background:#ffe8d9;color:#FF6B35;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
 <div id="app">
-<section id="pg-login" class="pg on login">
-  <div class="brand"><svg class="logo" style="width:44px;height:44px;flex:0 0 44px" viewBox="0 0 64 64" id="lg1"></svg>Туыс-Туған</div>
-  <div class="hero"><svg class="yurt" width="170" height="130" viewBox="0 0 170 130"><path d="M10 112 L10 70 Q10 20 85 12 Q160 20 160 70 L160 112Z" fill="#f6dcc0" stroke="#e3a63b" stroke-width="3"/><path d="M85 12 L85 112" stroke="#e3a63b" stroke-width="2"/><path d="M60 112 L60 72 Q85 58 110 72 L110 112Z" fill="#ff8a4c" opacity=".85"/><circle cx="85" cy="10" r="5" fill="#e3a63b"/></svg><div class="fam">👵🏻👨🏻‍🦳👩🏻‍🦰👧🏻</div><div class="tbl">🫖🥟🍵</div></div>
-  <h2>Қош келдіңіз!</h2><p>Отбасыңның жанында бол. Естеліктерді бөліс, дастарханның дәмін бірге сезін.</p>
-  <input id="lgName" placeholder="Аты-жөніңіз" maxlength="40" style="margin-bottom:8px">
-  <input id="lgMail" type="email" placeholder="Gmail поштаңыз: aaa@gmail.com" maxlength="80" style="margin-bottom:12px">
-  <button class="btn gbtn" id="lgGo"><span class="g">G</span> Gmail арқылы кіру</button>
-  <div class="or">немесе</div>
-  <button class="btn sec" id="lgPhone">Телефон нөмірі арқылы кіру</button>
-  <div class="fine">Жалғастыру арқылы сіз <a>Қызмет көрсету шарттары</a> мен <a>Құпиялылық саясатымен</a> келісесіз. Деректер тек осы құрылғыда сақталады.</div>
-  <div class="reg">Әлі тіркелмедіңіз бе? <a id="lgReg">Тіркелу</a></div>
-</section>
-<section id="pg-home" class="pg"><div class="top"><svg class="logo" viewBox="0 0 64 64" id="lg2"></svg><h1>Туыс-Туған</h1><button class="ib" id="hSearch" aria-label="Іздеу">🔍</button><button class="ib" id="hFam" aria-label="Туыстар">👨‍👩‍👧</button></div><div id="feed"></div></section>
-<section id="pg-search" class="pg"><div class="top"><h1>Іздеу</h1></div>
-  <input id="q" placeholder="🔍 Отбасы, дәстүр, рецепт деп іздеңіз..." autocomplete="off">
-  <div class="chips" id="chips"></div><div id="sres"></div></section>
-<section id="pg-upload" class="pg"><div class="top"><h1>Жариялау</h1><button class="ib" id="upCancel" aria-label="Бас тарту" style="width:auto;padding:0 14px;font-size:14px;font-weight:800;color:var(--o)">Бас тарту</button></div>
-  <div class="pv" id="pv"><div>📷 Фото немесе 🎬 видео таңдаңыз</div></div>
-  <textarea id="upText" rows="3" maxlength="300" placeholder="Сипаттама жазыңыз... #отбасы" style="margin-top:10px"></textarea>
-  <h4 class="s">Медиа қосу</h4>
-  <div class="two"><label>🖼️ Фото +<input type="file" id="upPhoto" accept="image/*" hidden></label><label>▶️ Видео<input type="file" id="upVideo" accept="video/*" hidden></label></div>
-  <h4 class="s">Көрінетін топ</h4>
-  <select id="upVis"><option value="private">🔒 Жеке — тек отбасы</option><option value="rel">👨‍👩‍👧 Барлық туыстар</option><option value="open">🌍 Ашық</option></select>
-  <div class="sw"><span>Орналасқан жер</span><input type="text" id="upLoc" placeholder="Алматы, Қазақстан"><button class="tg" id="upLocT" aria-label="Орынды қосу"></button></div>
-  <button class="btn" id="upGo" style="margin-top:10px">Жариялау</button><p id="upMsg" class="empty" style="padding:8px"></p></section>
-<section id="pg-chat" class="pg">
-  <div id="chatList"><div class="top"><h1>Хабарламалар</h1><button class="ib" id="chNew" aria-label="Жаңа чат">✏️</button></div>
-    <input id="chQ" placeholder="🔍 Чаттан іздеу..."><div class="tabs" id="chTabs"></div><div class="list" id="chRows"></div></div>
-  <div id="chatRoom" hidden><div class="top"><button class="ib" id="rmBack" aria-label="Артқа">←</button><div class="av" id="rmAv" style="width:40px;height:40px;flex-basis:40px;font-size:19px"></div><div style="flex:1"><b id="rmName"></b><br><small id="rmSt" style="color:#16a34a"></small></div></div>
-    <div class="room"><div class="msgs" id="msgs"></div><div class="sendr"><input id="msgIn" placeholder="Хабарлама жазыңыз..." maxlength="500"><button class="btn" id="msgGo" aria-label="Жіберу">➤</button></div></div></div>
-</section>
-<section id="pg-profile" class="pg"><div class="top"><h1>Профиль</h1><button class="ib" id="pfSet" aria-label="Баптаулар">⚙️</button></div>
-  <div class="pf"><label class="big" id="pfAv">?</label><input type="file" id="pfAvIn" accept="image/*" hidden><h2 id="pfName" style="margin:6px 0 0"></h2><div id="pfMail" style="color:var(--mut)"></div><p id="pfBio" style="margin:6px 20px;color:var(--mut)"></p>
-    <div class="stats"><div><b id="stP">0</b><span>Жазбалар</span></div><div><b id="stR">0</b><span>Туыстар</span></div><div><b id="stL">0</b><span>❤️ Лайк</span></div></div>
-    <div style="display:flex;gap:10px"><button class="btn" id="pfEdit">Профиль өңдеу ✏️</button><button class="btn sec" id="pfShare">Бөлісу</button></div></div>
-  <div class="tabs" id="pfTabs"></div><div id="pfExtra"></div><div class="grid" id="myGrid"></div></section>
-<nav id="nav" hidden></nav>
-<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
-<div id="toast"></div>
+
+<!-- 1. КІРУ БЕТІ -->
+<div id="pg-login" class="pg on">
+<div class="login-wrap">
+<div class="login-logo">🏠🌸</div>
+<h1 style="font-size:30px;margin:8px 0 4px">Туыс-Туған</h1>
+<p class="mut" style="margin:0">Отбасылық желі — тек туыстарға арналған<br>жылы, қауіпсіз орта</p>
+<div class="login-card col">
+<label><b>Атыңыз</b><input id="in-name" type="text" placeholder="Мысалы: Ержан" value=""></label>
+<label><b>Телефон</b><input id="in-phone" type="tel" placeholder="+7 7XX XXX XX XX" value=""></label>
+<label><b>Отбасы коды <span class="mut">(міндетті емес)</span></b><input id="in-code" type="text" placeholder="Мысалы: OTAN2026"></label>
+<button type="button" class="btn" id="btn-login">Кіру →</button>
+<button type="button" class="btn soft" id="btn-guest">Қонақ ретінде кіру 👀</button>
+<button type="button" class="btn sec" id="btn-google">G Google арқылы кіру</button>
+<p class="mut" style="font-size:12px;text-align:center;margin:0">Кіруді бассаңыз, отбасы ережелерімен келісесіз.</p>
 </div>
+<div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<span class="badge">❤️ Тек туыстар</span><span class="badge">🔒 Жеке</span><span class="badge">👨‍👩‍👧‍👦 Отбасы</span>
+</div>
+</div>
+</div>
+
+<!-- 2. ЛЕНТА -->
+<div id="pg-feed" class="pg">
+<div class="top"><h1>Туыс-Туған 🌸</h1><button type="button" onclick="show('notif')" style="border:0;background:#ffe8d9;width:40px;height:40px;border-radius:50%">🔔</button></div>
+<div style="display:flex;gap:8px;overflow:auto;padding-bottom:8px" id="story-row"></div>
+<div class="card col">
+<div class="row"><div class="av" id="my-av">?</div><input id="quick-post" placeholder="Жаңалығыңмен бөліс..."></div>
+<div class="row"><button type="button" class="btn sm soft" id="btn-quick-photo">📷 Фото</button><button type="button" class="btn sm soft" id="btn-quick-video">🎥 Видео</button><button type="button" class="btn sm" id="btn-quick-post">Жариялау</button></div>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:12px"><button type="button" class="chip on" data-filter="all">Барлығы</button><button type="button" class="chip" data-filter="family">Отбасы</button><button type="button" class="chip" data-filter="photo">Фото</button><button type="button" class="chip" data-filter="video">Видео</button></div>
+<div id="feed-list"></div>
+</div>
+
+<!-- 3. ТУЫСТАР -->
+<div id="pg-family" class="pg">
+<div class="top"><h1>Туыстар 👨‍👩‍👧‍👦</h1></div>
+<div class="col"><input id="fam-search" placeholder="Туысты іздеу..."><button type="button" class="btn" id="btn-add-fam">+ Туыс қосу</button><div id="fam-list"></div></div>
+</div>
+
+<!-- 4. ҚОСУ -->
+<div id="pg-upload" class="pg">
+<div class="top"><h1>Жариялау ✍️</h1></div>
+<div class="card col">
+<textarea id="up-text" rows="4" placeholder="Не жаңалық? Бүгін не болды?"></textarea>
+<label>Фото / Видео<input id="up-file" type="file" accept="image/*,video/*"></label>
+<div id="up-preview"></div>
+<select id="up-type"><option value="family">👨‍👩‍👧‍👦 Отбасына</option><option value="all">🌍 Барлығына</option></select>
+<button type="button" class="btn" id="btn-publish">Жариялау 🚀</button>
+</div>
+</div>
+
+<!-- 5. ХАБАР -->
+<div id="pg-messages" class="pg">
+<div class="top"><h1>Хабарлар 💬</h1></div>
+<div id="msg-list"></div>
+<div class="card col" id="chat-box" style="display:none">
+<div id="chat-msgs" style="max-height:300px;overflow:auto"></div>
+<div class="row"><input id="chat-input" placeholder="Хабар жазу..."><button type="button" class="btn sm" id="btn-send-msg">➤</button></div>
+<button type="button" class="btn sec sm" id="btn-back-msg">← Артқа</button>
+</div>
+</div>
+
+<!-- 6. ХАБАРЛАМА -->
+<div id="pg-notif" class="pg">
+<div class="top"><h1>Хабарлама 🔔</h1></div><div id="notif-list"></div>
+</div>
+
+<!-- 7. ПРОФИЛЬ -->
+<div id="pg-profile" class="pg">
+<div class="top"><h1>Менің парақшам</h1></div>
+<div class="card" style="text-align:center"><div class="av" id="prof-av" style="width:88px;height:88px;font-size:32px;margin:0 auto">?</div><h2 id="prof-name" style="margin:8px 0 2px">-</h2><div class="mut" id="prof-phone">-</div><p id="prof-bio">Отбасым — байлығым ❤️</p><div class="row" style="justify-content:center"><button type="button" class="btn sm soft" id="btn-edit-prof">Өзгерту</button><button type="button" class="btn sm sec" id="btn-logout">Шығу</button></div></div>
+<div class="card"><b>Менің жазбаларым</b><div id="my-posts"></div></div>
+</div>
+
+</div>
+
+<nav id="nav">
+<button type="button" data-go="feed" class="on"><i>🏠</i>Басты</button>
+<button type="button" data-go="family"><i>👨‍👩‍👧‍👦</i>Туыстар</button>
+<button type="button" data-go="upload"><i>➕</i>Қосу</button>
+<button type="button" data-go="messages"><i>💬</i>Хабар</button>
+<button type="button" data-go="profile"><i>👤</i>Профиль</button>
+</nav>
+<div id="toast"></div>
+
 <script>
-(function(){
-'use strict';
-var $=function(i){return document.getElementById(i)};
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('⚠️ Жад толды. Бірнеше жазбаны жойыңыз.')}}
-var tt;function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none'},2600)}
-function ago(ts){var d=new Date(ts),n=new Date(),p=function(x){return(x<10?'0':'')+x};if(d.toDateString()===n.toDateString())return p(d.getHours())+':'+p(d.getMinutes());var y=new Date(n-864e5);if(d.toDateString()===y.toDateString())return'Кеше';return p(d.getDate())+'.'+p(d.getMonth()+1)}
-function fmtN(n){return n>=1000?(n/1000).toFixed(1).replace('.',',')+' мың':String(n)}
-function fdur(s){s=Math.round(s||0);return '00:'+(s<10?'0':'')+s}
-var LOGO='<circle cx="32" cy="32" r="29" fill="#fff" stroke="#e3a63b" stroke-width="3" stroke-dasharray="3 2.2"/><path d="M12 30 Q32 6 52 30" fill="none" stroke="#ff8a1f" stroke-width="2.4"/><path d="M32 12 V30 M22 17 L26 30 M42 17 L38 30" stroke="#ffb02e" stroke-width="1.6"/><g fill="none" stroke="#e3a63b" stroke-width="2.2" stroke-linecap="round"><circle cx="21" cy="36" r="3"/><circle cx="43" cy="36" r="3"/><circle cx="28" cy="40" r="2.2"/><circle cx="36" cy="40" r="2.2"/><path d="M21 40 L17 52 H25 Z M43 40 L39 52 H47 Z M28 43 V52 M36 43 V52"/></g>';
-$('lg1').innerHTML=LOGO;$('lg2').innerHTML=LOGO;
-var IDB={db:null,mem:{},open:function(){return new Promise(function(r){try{var q=indexedDB.open('tt_media',1);q.onupgradeneeded=function(){q.result.createObjectStore('m')};q.onsuccess=function(){IDB.db=q.result;r()};q.onerror=function(){r()}}catch(e){r()}}),
- put:function(id,b){IDB.mem[id]=b;return new Promise(function(r){if(!IDB.db)return r(false);try{var t=IDB.db.transaction('m','readwrite');t.objectStore('m').put(b,id);t.oncomplete=function(){r(true)};t.onerror=function(){r(false)}}catch(e){r(false)}})},
- get:function(id){if(IDB.mem[id])return Promise.resolve(IDB.mem[id]);return new Promise(function(r){if(!IDB.db)return r(null);try{var q=IDB.db.transaction('m').objectStore('m').get(id);q.onsuccess=function(){r(q.result||null)};q.onerror=function(){r(null)}}catch(e){r(null)}})}};
-var URLS={};function mediaURL(id){if(!id)return Promise.resolve('');if(URLS[id])return Promise.resolve(URLS[id]);return IDB.get(id).then(function(b){if(!b)return'';return URLS[id]=URL.createObjectURL(b)})}
-function art(emoji,c1,c2){var s='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><circle cx="650" cy="150" r="120" fill="#fff" opacity=".18"/><circle cx="120" cy="820" r="170" fill="#fff" opacity=".14"/><text x="400" y="560" font-size="300" text-anchor="middle">'+emoji+'</text></svg>';return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
-var me=load('tt_user',null),posts=load('tt_posts',null),chats=load('tt_chats',null),family=load('tt_family',null),cur=null,tab='all',pfTab='posts',pending=null;
-function seed(){var H=36e5;
- posts=[{id:'p1',user:'Анашым ❤️',mine:0,text:'Бүгін бауырсақ пісірдім #отбасы #бауырсақ',art:art('🥟','#ffb88a','#e3742f'),type:'art',likes:24,liked:0,saved:0,views:12100,comments:[{u:'Ағажан',t:'Иісі осында келіп тұр 😋'}],ts:Date.now()-3*H},
- {id:'p2',user:'Ағажан',mine:0,text:'Ата-әжемізбен кездесу #ата-әже #отбасы',art:art('👵🏻👴🏻','#f4c58a','#b8742b'),type:'art',likes:18,liked:0,saved:0,views:8400,comments:[],ts:Date.now()-26*H},
- {id:'p3',user:'Сіңілім',mine:0,text:'Дастархан дайын! #отбасы #дәстүр',art:art('🫖','#ffcf9e','#d4812f'),type:'art',likes:32,liked:0,saved:0,views:5700,comments:[],ts:Date.now()-50*H},
- {id:'p4',user:'Әжем',mine:0,text:'Қонақжайлылық — біздің дәстүр #қонақжайлық #дәстүр',art:art('🏕️','#f7d3a1','#c8873a'),type:'art',likes:41,liked:0,saved:0,views:9300,comments:[],ts:Date.now()-70*H}];save('tt_posts',posts)}
-function seedChats(){var H=36e5;chats=[
- {id:'c1',name:'Анашым ❤️',g:0,col:'#e3742f',on:1,unread:2,msgs:[{f:'t',t:'Балам, қашан келесің?',ts:Date.now()-5*H},{f:'t',t:'Бауырсақ дайын 😋',ts:Date.now()-4*H}]},
- {id:'c2',name:'Әке',g:0,col:'#8a5a2b',on:1,unread:0,msgs:[{f:'t',t:'Ертең ауылға барамыз. Сағат 9-да жолға шығамыз 🚗',ts:Date.now()-6*H}]},
- {id:'c3',name:'Қарлығаш (сіңілім)',g:0,col:'#d4577f',on:0,unread:0,msgs:[{f:'t',t:'Фотоны көрдің бе? Дастархан өте керемет шықты 😍',ts:Date.now()-26*H}]},
- {id:'c4',name:'Ағажан',g:0,col:'#4b7bb5',on:0,unread:0,msgs:[{f:'t',t:'Ертең келем',ts:Date.now()-27*H}]},
- {id:'c5',name:'Отбасы тобы 👨‍👩‍👧‍👦',g:1,col:'#6b8e4e',on:0,unread:5,msgs:[{f:'t',t:'Жексенбі жиналамыз ба?',ts:Date.now()-30*H}]},
- {id:'c6',name:'Әже',g:0,col:'#b8742b',on:0,unread:0,msgs:[{f:'t',t:'Құтты болсын! Қайырлы түн, балаларым 🥰',ts:Date.now()-50*H}]}];save('tt_chats',chats)}
-function seedFamily(){family=[{name:'Анашым ❤️',role:'Ана',col:'#e3742f'},{name:'Әке',role:'Әке',col:'#8a5a2b'},{name:'Әже',role:'Әже',col:'#b8742b'},{name:'Ағажан',role:'Аға',col:'#4b7bb5'},{name:'Қарлығаш',role:'Сіңілі',col:'#d4577f'}];save('tt_family',family)}
-if(!posts)seed();if(!chats)seedChats();if(!family)seedFamily();
-function sP(){save('tt_posts',posts)}function sC(){save('tt_chats',chats)}function sU(){save('tt_user',me)}function sF(){save('tt_family',family)}
-var ICON={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',plus:'<path d="M12 5v14M5 12h14"/>',chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6A8 8 0 1 1 21 12z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};
-function buildNav(){var n=$('nav'),it=[['home','Басты'],['search','Іздеу'],['upload','Жүктеу'],['chat','Хабарлама'],['profile','Профиль']];n.innerHTML=it.map(function(x){return'<button data-p="'+x[0]+'" id="n-'+x[0]+'" class="'+(x[0]==='upload'?'up':'')+'"><svg viewBox="0 0 24 24">'+ICON[x[0]==='upload'?'plus':x[0]]+'</svg><span>'+x[1]+'</span></button>'}).join('');n.onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.p)}}
-function badge(){var u=chats.reduce(function(a,c){return a+c.unread},0),b=$('n-chat');if(!b)return;var o=b.querySelector('.nb');if(o)o.remove();if(u){var s=document.createElement('i');s.className='nb';s.textContent=u;b.appendChild(s)}}
-function go(p){document.querySelectorAll('.pg').forEach(function(e){e.classList.remove('on')});$('pg-'+p).classList.add('on');document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});window.scrollTo(0,0);if(p==='home')renderFeed();if(p==='search')renderSearch();if(p==='chat'){closeRoom();renderChats()}if(p==='profile')renderProfile();if(p==='upload')resetUp();badge()}
-var phoneMode=false;
-$('lgPhone').onclick=function(){phoneMode=!phoneMode;$('lgMail').type=phoneMode?'tel':'email';$('lgMail').placeholder=phoneMode?'Телефон: +7 7XX XXX XX XX':'Gmail поштаңыз: aaa@gmail.com';this.textContent=phoneMode?'Gmail арқылы кіру үшін қайту':'Телефон нөмірі арқылы кіру';$('lgMail').focus()};
-$('lgReg').onclick=function(){$('lgName').focus();toast('Аты-жөніңіз бен Gmail енгізсеңіз жеткілікті — тіркелу автоматты 🎉')};
-$('lgGo').onclick=function(){var n=$('lgName').value.trim(),m=$('lgMail').value.trim();if(n.length<2){toast('Аты-жөніңізді жазыңыз');$('lgName').focus();return}if(phoneMode){if(m.replace(/\D/g,'').length<10){toast('Телефон нөмірін дұрыс жазыңыз');return}}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){toast('Gmail поштаңызды дұрыс жазыңыз (aaa@gmail.com)');return}me={name:n,mail:m,bio:'Отбасы ❤️ Дәстүр мен жылулық',avatar:''};sU();enter();toast('Қош келдіңіз, '+n+'! 🎉')};
-function enter(){$('nav').hidden=false;buildNav();go('home');checkDeepLink()}
-function checkDeepLink(){var h=location.hash;if(h.indexOf('#post-')===0){var id=h.replace('#post-','');setTimeout(function(){viewPost(id)},300)}}
-function tags(t){return esc(t).replace(/#([\p{L}\d_-]+)/gu,'<span class="ht" data-q="#$1">#$1</span>')}
-function thumb(p){return p.art||p.poster||''}
-function cardHTML(p){var med=p.type==='video'?'<video data-mid="'+p.mediaId+'" poster="'+esc(p.poster||'')+'" muted loop playsinline preload="metadata"></video><div class="play">▶</div><button class="snd" data-a="snd">🔇</button>':p.mediaId?'<img data-mid="'+p.mediaId+'" alt="">':'<img src="'+p.art+'" alt="">';
- var cm=p.comments.length?'<div class="cm">'+p.comments.slice(-2).map(function(c){return'<div><b>'+esc(c.u)+':</b> '+esc(c.t)+'</div>'}).join('')+(p.comments.length>2?'<a data-a="cms" data-i="'+p.id+'">Барлық '+p.comments.length+' пікірді көру</a>':'')+'</div>':'';
- return'<div class="card" data-id="'+p.id+'"><div class="media" data-a="tap">'+med+'<div class="ov2"><b>'+esc(p.user)+'</b>'+tags(p.text)+'<br><small>'+ago(p.ts)+(p.loc?' · 📍 '+esc(p.loc):'')+(p.vis==='private'?' · 🔒':'')+'</small></div></div>'+actsHTML(p)+'<div class="cmw">'+cm+'</div></div>'}
-function actsHTML(p){return'<div class="acts"><button data-a="like" class="'+(p.liked?'on':'')+'">'+(p.liked?'❤️':'🤍')+' '+p.likes+'</button><button data-a="cm">💬 '+p.comments.length+'</button><button data-a="sh">↗️ Бөлісу</button><span class="sp"></span>'+(p.mine?'<button data-a="del" aria-label="Жою">🗑</button>':'')+'<button data-a="sv" class="'+(p.saved?'on':'')+'">'+(p.saved?'🔖':'🏷️')+'</button></div>'}
-function hydrate(root){[].forEach.call((root||document).querySelectorAll('[data-mid]'),function(el){if(el.dataset.done)return;el.dataset.done=1;mediaURL(el.dataset.mid).then(function(u){if(u)el.src=u})})}
-var io=null;
-function watch(){if(io)io.disconnect();if(!('IntersectionObserver' in window))return;io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video'),card=e.target.closest('.card'),p=card&&byId(card.dataset.id);if(e.isIntersecting){if(v&&v.src&&v.paused)v.play().catch(function(){});if(p&&!p.seen){p.seen=1;p.views=(p.views||0)+1;sP()}}else if(v)v.pause()})},{threshold:.55});[].forEach.call(document.querySelectorAll('#feed .media, #vw .media'),function(m){io.observe(m)})}
-function byId(id){return posts.filter(function(p){return p.id===id})[0]}
-function renderFeed(){var f=$('feed');f.innerHTML=posts.length?posts.map(cardHTML).join(''):'<div class="empty">Әзірге жазба жоқ. «Жүктеу» басып, алғашқы жазбаңызды жариялаңыз!</div>';hydrate(f);watch()}
-function rerenderCard(id){var p=byId(id);if(!p)return;[].forEach.call(document.querySelectorAll('.card[data-id="'+id+'"]'),function(c){var a=c.querySelector('.acts');if(a)a.outerHTML=actsHTML(p);var w=c.querySelector('.cmw');if(w){var tmp=document.createElement('div');tmp.innerHTML=cardHTML(p);var nw=tmp.querySelector('.cmw');if(nw)w.innerHTML=nw.innerHTML}})}
-function openComments(p){
- openSheet('<button class="cl" data-close>✕</button><h3>Пікірлер ('+p.comments.length+')</h3><div id="cmtList">'+(p.comments.map(function(x){return'<div class="cmt-row"><b>'+esc(x.u)+'</b><span>'+esc(x.t)+'</span></div>'}).join('')||'<div class="empty">Әлі пікір жоқ</div>')+'</div><div style="display:flex;gap:8px;margin-top:12px"><input id="cmtIn" placeholder="Пікір жазыңыз..." maxlength="200"><button class="btn" id="cmtGo" style="width:110px">Жіберу</button></div>');
- $('cmtGo').onclick=function(){var v=$('cmtIn').value.trim();if(!v)return;p.comments.push({u:me?me.name:'Қонақ',t:v});sP();rerenderCard(p.id);closeSheet();toast('Пікіріңіз жарияланды ✅')};
+// ===== ДЕРЕКТЕР =====
+let DB = JSON.parse(localStorage.getItem('tuys_v3')||'null');
+if(!DB){
+DB={
+me:null,
+posts:[
+{id:1,user:'Әже Айша',rel:'Әже',time:'2 сағ бұрын',text:'Бүгін немерелеріме бауырсақ пісірдім, келіңдер! 🥰❤️',type:'family',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80',likes:24,liked:false,comments:[{u:'Ержан',t:'Әже, керемет! 😍'}]},
+{id:2,user:'Ата Серік',rel:'Ата',time:'5 сағ бұрын',text:'Ауылда ауа райы тамаша, балыққа барамыз ба? 🎣',type:'family',img:'',likes:12,liked:false,comments:[]},
+{id:3,user:'Ана Гүлнар',rel:'Ана',time:'1 күн бұрын',text:'Отбасылық сурет — бәріміз бірге! 👨‍👩‍👧‍👦',type:'photo',img:'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80',likes:45,liked:false,comments:[{u:'Дана',t:'Жылы сурет ❤️'}]},
+{id:4,user:'Ержан',rel:'Ұлы',time:'2 күн бұрын',text:'Жаңа видео түсірдім! Қарап шығыңдар 🎥',type:'video',video:'https://cdn.coverr.co/videos/coverr-city-at-night-1584/1080p.mp4',likes:18,liked:false,comments:[]}
+],
+family:[
+{name:'Әже Айша',rel:'Әже',phone:'+7 701 111 11 11'},
+{name:'Ата Серік',rel:'Ата',phone:'+7 702 222 22 22'},
+{name:'Ана Гүлнар',rel:'Ана',phone:'+7 705 333 33 33'},
+{name:'Әке Нұрлан',rel:'Әке',phone:'+7 777 444 44 44'},
+{name:'Дана',rel:'Қарындас',phone:'+7 700 555 55 55'}
+],
+messages:[
+{name:'Ана Гүлнар',last:'Ертең келетін болдың ба?',chat:[{me:false,t:'Ертең келетін болдың ба?'},{me:true,t:'Иә, келемін 😊'}]},
+{name:'Дана',last:'Суретті көрдің бе?',chat:[{me:false,t:'Суретті көрдің бе?'}]}
+],
+notifs:[{t:'Әже Айша сіздің жазбаңызды ұнатты ❤️',time:'10 мин бұрын'},{t:'Ана Гүлнар пікір қалдырды',time:'1 сағ бұрын'}]
+};
+localStorage.setItem('tuys_v3',JSON.stringify(DB));
 }
-function act(e){var b=e.target.closest('[data-a]');if(!b)return;var c=b.closest('.card'),id=c?c.dataset.id:b.dataset.i,p=byId(id),a=b.dataset.a;if(a==='snd'){var v=c.querySelector('video');if(v){v.muted=!v.muted;b.textContent=v.muted?'🔇':'🔊'}return}if(!p)return;
- if(a==='like'){p.liked=!p.liked;p.likes+=p.liked?1:-1;sP();rerenderCard(id)}
- else if(a==='cm'){openComments(p)}
- else if(a==='cms'){openComments(p)}
- else if(a==='sh'){var url=location.href.split('#')[0]+'#post-'+p.id,txt=p.user+': '+p.text;if(navigator.share)navigator.share({title:'Туыс-Туған',text:txt,url:url}).catch(function(){copy(txt+' '+url)});else copy(txt+' '+url)}
- else if(a==='sv'){p.saved=!p.saved;sP();rerenderCard(id);toast(p.saved?'Сақталды 🔖':'Сақтаудан алынды')}
- else if(a==='del'){if(confirm('Жазбаны жою керек пе?')){posts=posts.filter(function(x){return x.id!==id});sP();renderFeed();if($('pg-profile').classList.contains('on'))renderProfile();toast('Жазба жойылды')}}
- else if(a==='tap'){var vv=b.querySelector('video');if(vv){if(vv.paused)vv.play().catch(function(){});else vv.pause();var pl=b.querySelector('.play');if(pl)pl.style.display=vv.paused?'flex':'none'}}}
-function copy(t){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){toast('Сілтеме көшірілді! Туыстарыңа жібер ✅')},function(){toast('Көшіру мүмкін болмады')});else{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Сілтеме көшірілді! Туыстарыңа жібер ✅')}catch(e){toast('Көшіру мүмкін болмады')}a.remove()}}
-$('feed').addEventListener('click',act);$('hSearch').onclick=function(){go('search')};
-$('hFam').onclick=function(){openSheet('<button class="cl" data-close>✕</button><h3>Менің туыстарым 👨‍👩‍👧</h3>'+family.map(function(f){return'<div class="famcard"><div class="av" style="background:'+f.col+'">'+esc(f.name[0])+'</div><div style="flex:1"><b>'+esc(f.name)+'</b><br><small style="color:var(--mut)">'+esc(f.role)+'</small></div><button class="btn sm" onclick="document.getElementById(\'chNew\')?.click()">Чат</button></div>'}).join('')+'<button class="btn" id="famAdd" style="margin-top:10px">+ Туыс қосу</button>');$('famAdd').onclick=function(){var n=prompt('Туысыңыздың аты:');if(!n||!n.trim())return;var r=prompt('Кім болады? Мысалы: Аға, Әпке, Нағашы');family.push({name:n.trim(),role:r||'Туыс',col:'#'+Math.floor(Math.random()*16777215).toString(16)});sF();closeSheet();toast('Туыс қосылды ✅')}};
-document.addEventListener('click',function(e){var h=e.target.closest('.ht');if(h){setQ(h.dataset.q);closeSheet()}if(e.target.closest('[data-close]'))closeSheet()});
-function openSheet(h){$('sheet').innerHTML=h;$('ov').classList.add('on');hydrate($('sheet'))}
-function closeSheet(){$('ov').classList.remove('on')}
-$('ov').onclick=function(e){if(e.target===this)closeSheet()};document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
-function viewPost(id){var p=byId(id);if(!p)return;openSheet('<button class="cl" data-close>✕</button><h3>'+esc(p.user)+'</h3><div id="vw">'+cardHTML(p)+'</div>');$('vw').addEventListener('click',act);hydrate($('vw'));watch()}
-var TAGS=['#отбасы','#дәстүр','#бауырсақ','#ата-әже','#қонақжайлық'];
-function setQ(q){go('search');$('q').value=q;renderSearch()}
-function tileHTML(p){return'<div class="tile" data-v="'+p.id+'">'+(thumb(p)?'<img src="'+esc(thumb(p))+'" alt="">':'<img data-mid="'+p.mediaId+'" alt="">')+(p.type==='video'?'<span class="dur">'+fdur(p.dur)+'</span>':'')+'<div class="meta">'+(p.views>=1000?'🔥 '+fmtN(p.views)+' қаралым':'❤️ '+p.likes+' · 👁 '+(p.views||0))+'</div></div>'}
-function renderSearch(){var q=$('q').value.trim().toLowerCase();$('chips').innerHTML=TAGS.map(function(t){return'<button class="chip'+(q===t?' on':'')+'" data-q="'+t+'">'+t+'</button>'}).join('');var r=$('sres');
- if(q){var res=posts.filter(function(p){return(p.text+' '+p.user).toLowerCase().indexOf(q)>-1});r.innerHTML='<div class="h3"><h3>Нәтиже</h3><span>'+res.length+'</span></div>'+(res.length?'<div class="grid">'+res.map(tileHTML).join('')+'</div>':'<div class="empty">Табылмады. Басқа сөз жазып көріңіз 🔍</div>')}
- else{var s=posts.slice().sort(function(a,b){return(b.views||0)+b.likes*50-(a.views||0)-a.likes*50}),top=s.slice(0,6),rest=s.slice(6);r.innerHTML='<div class="h3"><h3>Қазір трендте</h3></div><div class="grid">'+top.map(tileHTML).join('')+'</div>'+(rest.length?'<div class="h3"><h3>Сізді қызықтыруы мүмкін</h3></div><div class="grid">'+rest.map(tileHTML).join('')+'</div>':'')}
- hydrate(r)}
-$('q').oninput=renderSearch;$('chips').onclick=function(e){var b=e.target.closest('.chip');if(b){$('q').value=$('q').value.toLowerCase()===b.dataset.q?'':b.dataset.q;renderSearch()}};
-$('sres').onclick=function(e){var t=e.target.closest('.tile');if(t)viewPost(t.dataset.v)};
-function resetUp(){pending=null;$('pv').innerHTML='<div>📷 Фото немесе 🎬 видео таңдаңыз</div>';$('upText').value='';$('upPhoto').value='';$('upVideo').value='';$('upMsg').textContent='';$('upLoc').value='';$('upLocT').classList.remove('on')}
-$('upCancel').onclick=function(){resetUp();go('home')};
-$('upLocT').onclick=function(){this.classList.toggle('on');if(this.classList.contains('on')&&!$('upLoc').value)$('upLoc').value='Алматы, Қазақстан'};
-function compress(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1080,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);b?res({blob:b,poster:c.toDataURL('image/jpeg',.5)}):rej()},'image/jpeg',.82)};im.onerror=function(){rej()};im.src=u})}
-function videoInfo(file){return new Promise(function(res){var u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';var done=false,fin=function(po,du){if(done)return;done=true;URL.revokeObjectURL(u);res({poster:po,dur:du})};v.onloadeddata=function(){try{v.currentTime=Math.min(.3,(v.duration||1)/2)}catch(e){fin('',v.duration)}};v.onseeked=function(){try{var c=document.createElement('canvas'),s=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext('2d').drawImage(v,0,0,c.width,c.height);fin(c.toDataURL('image/jpeg',.6),v.duration)}catch(e){fin('',v.duration)}};v.onerror=function(){fin('',0)};setTimeout(function(){fin('',v.duration||0)},6000);v.src=u})}
-$('upPhoto').onchange=function(){var f=this.files[0];if(!f)return;$('upVideo').value='';$('upMsg').textContent='Фото өңделуде...';compress(f).then(function(r){pending={type:'photo',blob:r.blob,poster:r.poster};$('pv').innerHTML='<img src="'+URL.createObjectURL(r.blob)+'" alt=""><span class="bd">ФОТО</span>';$('upMsg').textContent=''},function(){$('upMsg').textContent='⚠️ Бұл суретті ашу мүмкін болмады';toast('Фото ашылмады')})};
-$('upVideo').onchange=function(){var f=this.files[0];if(!f)return;$('upPhoto').value='';if(f.size>150*1048576){toast('Видео тым үлкен (150 МБ-тан кіші болсын)');return}$('upMsg').textContent='Видео өңделуде...';videoInfo(f).then(function(i){pending={type:'video',blob:f,poster:i.poster,dur:i.dur};$('pv').innerHTML='<video src="'+URL.createObjectURL(f)+'" controls playsinline muted></video><span class="bd">БЕЙНЕ '+fdur(i.dur)+'</span>';$('upMsg').textContent=''})};
-$('upGo').onclick=function(){if(!me){toast('Алдымен кіріңіз');return}var t=$('upText').value.trim();if(!pending&&!t){toast('Фото, видео немесе сипаттама қосыңыз');return}var btn=this;btn.disabled=true;
- var p={id:'u'+Date.now(),user:me.name,mine:1,text:t||'Жаңа жазба',likes:0,liked:0,saved:0,views:0,comments:[],ts:Date.now(),vis:$('upVis').value,loc:$('upLocT').classList.contains('on')?$('upLoc').value.trim():''};
- function fin(){posts.unshift(p);sP();btn.disabled=false;toast('Жарияланды! 🎉');resetUp();go('home')}
- if(!pending){p.type='art';p.art=art('💬','#ffd2a8','#e8913a');fin();return}
- p.type=pending.type;p.poster=pending.poster;p.dur=pending.dur;p.mediaId='m'+Date.now();IDB.put(p.mediaId,pending.blob).then(function(ok){if(!ok)toast('⚠️ Файл тек осы сессияда сақталады');fin()})};
-var CT=[['all','Барлығы'],['fam','Отбасы'],['unr','Оқылмаған']];
-function chatList(){var q=$('chQ').value.trim().toLowerCase();return chats.filter(function(c){var pass=true;if(tab==='fam')pass=!c.g;if(tab==='unr')pass=c.unread>0;return pass&&(!q||c.name.toLowerCase().indexOf(q)>-1||c.msgs.some(function(m){return m.t.toLowerCase().indexOf(q)>-1}))}).sort(function(a,b){return last(b).ts-last(a).ts})}
-function last(c){return c.msgs[c.msgs.length-1]||{t:'',ts:0}}
-function avHTML(c){return'<div class="av'+(c.on?' on':'')+'" style="background:'+c.col+'">'+(c.g?'👥':esc(c.name[0]))+'</div>'}
-function renderChats(){$('chTabs').innerHTML=CT.map(function(t){return'<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');var l=chatList();
- $('chRows').innerHTML=l.length?l.map(function(c){var m=last(c);return'<div class="row" data-c="'+c.id+'">'+avHTML(c)+'<div style="flex:1;min-width:0"><div class="nm"><span>'+esc(c.name)+'</span><small>'+ago(m.ts)+'</small></div><p><span>'+(m.f==='me'?'Сіз: ':'')+esc(m.t)+'</span>'+(c.unread?'<span class="bdg">'+c.unread+'</span>':'')+'</p></div></div>'}).join(''):'<div class="empty">Чат табылмады</div>';badge()}
-$('chTabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;renderChats()}};$('chQ').oninput=renderChats;
-$('chRows').onclick=function(e){var r=e.target.closest('.row');if(r)openRoom(r.dataset.c)};
-$('chNew').onclick=function(){var n=prompt('Туысыңыздың аты:');if(n&&n.trim()){var cols=['#e3742f','#4b7bb5','#d4577f','#6b8e4e','#8a5a2b'];chats.unshift({id:'c'+Date.now(),name:n.trim().slice(0,30),g:0,col:cols[chats.length%5],on:1,unread:0,msgs:[]});family.push({name:n.trim(),role:'Туыс',col:cols[chats.length%5]});sC();sF();renderChats();openRoom(chats[0].id)}};
-function openRoom(id){cur=chats.filter(function(c){return c.id===id})[0];if(!cur)return;cur.unread=0;sC();$('chatList').hidden=true;$('chatRoom').hidden=false;$('rmName').textContent=cur.name;$('rmSt').textContent=cur.on?'желіде':'';$('rmAv').innerHTML=cur.g?'👥':esc(cur.name[0]);$('rmAv').style.background=cur.col;$('rmAv').className='av'+(cur.on?' on':'');showMsgs();badge()}
-function closeRoom(){cur=null;$('chatList').hidden=false;$('chatRoom').hidden=true}
-$('rmBack').onclick=function(){closeRoom();renderChats()};
-function showMsgs(){var m=$('msgs');m.innerHTML=cur.msgs.length?cur.msgs.map(function(x){return'<div class="m'+(x.f==='me'?' me':'')+'">'+esc(x.t)+'<small>'+ago(x.ts)+'</small></div>'}).join(''):'<div class="empty">Әңгімені бастаңыз 👋</div>';m.scrollTop=m.scrollHeight}
-var REP={p:['Жарайды, түсіндім 😊','Рахмет, балам! ❤️','Ал, жақсы, күтемін!','Келіп кет, дастархан дайын 🫖','Аман бол, жаным!'],g:['Жақсы 👍','Мен де келемін!','Керемет! 🎉','Жарайды, жиналамыз 😊']};
-function send(){var v=$('msgIn').value.trim();if(!v||!cur)return;var c=cur;c.msgs.push({f:'me',t:v,ts:Date.now()});$('msgIn').value='';sC();showMsgs();$('rmSt').textContent='жазып жатыр...';
- setTimeout(function(){var pool=c.g?REP.g:REP.p,t=(c.g?'Әжем: ':'')+pool[Math.floor(Math.random()*pool.length)];c.msgs.push({f:'t',t:t,ts:Date.now()});if(cur&&cur.id===c.id){showMsgs();$('rmSt').textContent=c.on?'желіде':''}else c.unread++;sC();badge()},1000)}
-$('msgGo').onclick=send;$('msgIn').onkeydown=function(e){if(e.key==='Enter')send()};
-var PT=[['posts','Жазбалар'],['vid','Бейнелер'],['saved','Сақталған'],['fam','Туыстар']];
-function renderProfile(){if(!me)return;var mine=posts.filter(function(p){return p.mine});$('pfAv').innerHTML=me.avatar?'<img src="'+me.avatar+'">':esc(me.name[0].toUpperCase());$('pfName').textContent=me.name;$('pfMail').textContent=me.mail;$('pfBio').textContent=me.bio||'';
- $('stP').textContent=mine.length;$('stR').textContent=family.length;$('stL').textContent=mine.reduce(function(a,p){return a+p.likes},0);
- $('pfTabs').innerHTML=PT.map(function(t){return'<button data-t="'+t[0]+'" class="'+(pfTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
- if(pfTab==='fam'){$('pfExtra').innerHTML=family.map(function(f){return'<div class="famcard"><div class="av" style="background:'+f.col+'">'+esc(f.name[0])+'</div><div style="flex:1"><b>'+esc(f.name)+'</b><br><small style="color:var(--mut)">'+esc(f.role)+'</small></div></div>'}).join('')+'<button class="btn" id="famAdd2">+ Туыс қосу</button>';$('myGrid').innerHTML='';var b2=$('famAdd2');if(b2)b2.onclick=function(){var n=prompt('Туысыңыздың аты:');if(n&&n.trim()){family.push({name:n.trim(),role:'Туыс',col:'#e3742f'});sF();renderProfile();toast('Туыс қосылды ✅')}};return}
- $('pfExtra').innerHTML='';
- var l=pfTab==='saved'?posts.filter(function(p){return p.saved}):pfTab==='vid'?mine.filter(function(p){return p.type==='video'}):mine;
- $('myGrid').innerHTML=l.length?l.map(tileHTML).join(''):'<div class="empty" style="grid-column:1/-1">'+(pfTab==='saved'?'Сақталған жазба жоқ. Лентада 🏷️ басыңыз.':'Әлі жазба жоқ. «Жүктеу» басып, жариялаңыз!')+'</div>';hydrate($('myGrid'))}
-$('pfTabs').onclick=function(e){var b=e.target.closest('button');if(b){pfTab=b.dataset.t;renderProfile()}};$('myGrid').onclick=function(e){var t=e.target.closest('.tile');if(t)viewPost(t.dataset.v)};
-$('pfAv').onclick=function(){$('pfAvIn').click()};
-$('pfAvIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){me.avatar=r.result;sU();renderProfile();toast('Аватар өзгертілді ✅')};r.readAsDataURL(f)};
-$('pfEdit').onclick=function(){openSheet('<button class="cl" data-close>✕</button><h3>Профиль өңдеу</h3><label>Аты-жөні</label><input id="edN" maxlength="40" value="'+esc(me.name)+'"><label>Өзің туралы</label><input id="edB" maxlength="80" value="'+esc(me.bio||'')+'"><button class="btn" id="edS" style="margin-top:14px">Сақтау ✅</button>');$('edS').onclick=function(){var n=$('edN').value.trim();if(n.length<2){toast('Аты-жөніңізді жазыңыз');return}me.name=n;me.bio=$('edB').value.trim();sU();posts.forEach(function(p){if(p.mine)p.user=n});sP();closeSheet();renderProfile();toast('Профиль өзгертілді ✅')}};
-$('pfShare').onclick=function(){var u=location.href.split('#')[0],t='Мен Туыс-Туған желісінде: '+me.name;if(navigator.share)navigator.share({title:'Туыс-Туған',text:t,url:u}).catch(function(){copy(t+' '+u)});else copy(t+' '+u)};
-$('pfSet').onclick=function(){openSheet('<button class="cl" data-close>✕</button><h3>Баптаулар</h3><p style="color:var(--mut)">Барлық деректер тек осы құрылғыда (браузерде) сақталады.</p><button class="btn sec" id="stOut" style="margin-bottom:10px">🚪 Шығу</button><button class="btn soft" id="stClr">🗑 Барлық деректерді тазалау</button>');
- $('stOut').onclick=function(){me=null;try{localStorage.removeItem('tt_user')}catch(e){}closeSheet();$('nav').hidden=true;document.querySelectorAll('.pg').forEach(function(e){e.classList.remove('on')});$('pg-login').classList.add('on')};
- $('stClr').onclick=function(){if(!confirm('Барлық жазбалар мен чаттар өшеді. Жалғастыру керек пе?'))return;['tt_user','tt_posts','tt_chats','tt_family'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});try{indexedDB.deleteDatabase('tt_media')}catch(e){}location.reload()}};
-IDB.open().then(function(){if(me&&me.name)enter();else{$('nav').hidden=true}});
-})();
+const save=()=>localStorage.setItem('tuys_v3',JSON.stringify(DB));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+
+// ===== БЕТ АУЫСТЫРУ =====
+function show(name){
+document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+let pg=document.getElementById('pg-'+name);
+if(pg) pg.classList.add('on');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
+if(name==='login'){ $('#nav').classList.remove('on'); } else { $('#nav').classList.add('on'); }
+if(name==='feed') renderFeed();
+if(name==='family') renderFamily();
+if(name==='messages') renderMessages();
+if(name==='profile') renderProfile();
+if(name==='notif') renderNotif();
+window.scrollTo(0,0);
+}
+
+// ===== КІРУ - МІНЕ ОСЫ ЖЕР ТҮЗЕТІЛДІ =====
+function doLogin(isGuest){
+let name=$('#in-name').value.trim();
+let phone=$('#in-phone').value.trim();
+let code=$('#in-code').value.trim();
+if(!isGuest){
+if(!name){ toast('Атыңызды жазыңыз!'); $('#in-name').focus(); return; }
+if(!phone || phone.length<10){ toast('Телефонды толық жазыңыз!'); $('#in-phone').focus(); return; }
+} else {
+if(!name) name='Қонақ';
+if(!phone) phone='—';
+}
+DB.me={name:name,phone:phone,code:code||'OTAN2026'};
+save();
+$('#my-av').textContent=name[0].toUpperCase();
+show('feed');
+toast('Қош келдіңіз, '+name+'! 🌸');
+}
+function doLogout(){
+DB.me=null; save();
+$('#in-name').value=''; $('#in-phone').value='';
+show('login');
+toast('Шықтыңыз. Қайта кіріңіз 👋');
+}
+
+// ===== РЕНДЕР =====
+let currentFilter='all';
+function renderFeed(){
+$('#my-av').textContent=(DB.me?.name||'Q')[0].toUpperCase();
+let stories=DB.family.slice(0,6).map(f=>`<div style="text-align:center;flex:0 0 64px"><div class="av" style="width:56px;height:56px;border:3px solid #FF6B35;background:#fff;color:#FF6B35">${esc(f.name[0])}</div><div style="font-size:11px">${esc(f.name.split(' ')[0])}</div></div>`).join('');
+$('#story-row').innerHTML=stories;
+let list=DB.posts.filter(p=>currentFilter==='all'?true:p.type===currentFilter || (currentFilter==='family'&&p.type==='family'));
+$('#feed-list').innerHTML=list.map(p=>`
+<div class="card">
+<div class="row"><div class="av">${esc(p.user[0])}</div><div style="flex:1"><b>${esc(p.user)}</b> <span class="badge">${esc(p.rel)}</span><div class="mut" style="font-size:12px">${esc(p.time)}</div></div><button type="button" onclick="delPost(${p.id})" style="border:0;background:none">⋯</button></div>
+<p style="margin:10px 0 0">${esc(p.text)}</p>
+${p.img?`<img class="post-img" src="${p.img}">`:''}
+${p.video?`<video class="post-vid" src="${p.video}" controls playsinline></video>`:''}
+<div class="act"><button type="button" class="${p.liked?'liked':''}" onclick="likePost(${p.id},this)">❤️ ${p.likes}</button><button type="button" onclick="commentPost(${p.id})">💬 ${p.comments.length}</button><button type="button" onclick="sharePost()">↗ Бөлісу</button></div>
+<div style="margin-top:8px">${p.comments.map(c=>`<div style="font-size:13px;padding:4px 0"><b>${esc(c.u)}:</b> ${esc(c.t)}</div>`).join('')}</div>
+</div>`).join('')||'<div class="card">Әзірге жазба жоқ. Алғашқы болып жаз! ✨</div>';
+}
+function likePost(id,btn){let p=DB.posts.find(x=>x.id===id); if(!p)return; p.liked=!p.liked; p.likes+=p.liked?1:-1; save(); renderFeed();}
+function commentPost(id){let t=prompt('Пікіріңіз:'); if(!t)return; let p=DB.posts.find(x=>x.id===id); p.comments.push({u:DB.me?.name||'Қонақ',t:t}); save(); renderFeed(); toast('Пікір қосылды ❤️');}
+function sharePost(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href); toast('🔗 Сілтеме көшірілді'); }
+function delPost(id){ if(!confirm('Осы жазбаны өшіресіз бе?'))return; DB.posts=DB.posts.filter(x=>x.id!==id); save(); renderFeed(); }
+function renderFamily(){
+let q=($('#fam-search').value||'').toLowerCase();
+let list=DB.family.filter(f=>f.name.toLowerCase().includes(q));
+$('#fam-list').innerHTML=list.map((f,i)=>`<div class="card row"><div class="av">${esc(f.name[0])}</div><div style="flex:1"><b>${esc(f.name)}</b><div class="mut">${esc(f.rel)} • ${esc(f.phone)}</div></div><button type="button" class="btn sm soft" onclick="chatWith('${esc(f.name)}')">💬</button></div>`).join('')||'<div class="card">Туыс табылмады</div>';
+}
+let chatName=null;
+function renderMessages(){
+$('#chat-box').style.display='none';
+$('#msg-list').innerHTML=DB.messages.map((m,i)=>`<div class="card row" onclick="openChat(${i})" style="cursor:pointer"><div class="av">${esc(m.name[0])}</div><div style="flex:1"><b>${esc(m.name)}</b><div class="mut">${esc(m.last)}</div></div><span>›</span></div>`).join('');
+}
+function openChat(i){ chatName=DB.messages[i].name; $('#chat-box').style.display='flex'; $('#chat-box').style.flexDirection='column'; $('#chat-box').style.gap='10px'; renderChat(); }
+function renderChat(){ let m=DB.messages.find(x=>x.name===chatName); if(!m)return; $('#chat-msgs').innerHTML=m.chat.map(c=>`<div style="background:${c.me?'#FF6B35':'#fff'};color:${c.me?'#fff':'#3b2417'};padding:9px 13px;border-radius:14px;max-width:80%;margin:4px 0;${c.me?'margin-left:auto':''}">${esc(c.t)}</div>`).join(''); }
+function chatWith(name){ let m=DB.messages.find(x=>x.name===name); if(!m){ m={name:name,last:'',chat:[]}; DB.messages.push(m); save(); } show('messages'); let idx=DB.messages.indexOf(m); openChat(idx); }
+function renderNotif(){ $('#notif-list').innerHTML=DB.notifs.map(n=>`<div class="card"><b>${esc(n.t)}</b><div class="mut">${esc(n.time)}</div></div>`).join(''); }
+function renderProfile(){
+if(!DB.me) return show('login');
+$('#prof-name').textContent=DB.me.name; $('#prof-phone').textContent=DB.me.phone||''; $('#prof-av').textContent=DB.me.name[0].toUpperCase();
+let my=DB.posts.filter(p=>p.user===DB.me.name);
+$('#my-posts').innerHTML=my.map(p=>`<div style="padding:8px 0;border-bottom:1px solid #f0dcc9">${esc(p.text.slice(0,60))} — ❤️ ${p.likes}</div>`).join('')||'<div class="mut">Әзірге жазбаңыз жоқ</div>';
+}
+
+// ===== ОҚИҒАЛАР - БАРЛЫҒЫ type="button" + addEventListener =====
+document.addEventListener('DOMContentLoaded',()=>{
+// КІРУ БАТЫРМАЛАРЫ - ЕҢ МАҢЫЗДЫСЫ
+$('#btn-login').addEventListener('click',()=>doLogin(false));
+$('#btn-guest').addEventListener('click',()=>doLogin(true));
+$('#btn-google').addEventListener('click',()=>{ toast('Демо нұсқада Google қосылмаған, қонақ ретінде кіріңіз 🙏'); doLogin(true); });
+// Enter басқанда да кіру
+$('#in-phone').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(false); });
+$('#in-name').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(false); });
+
+// Навигация
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+// Фильтр
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); currentFilter=b.dataset.filter; renderFeed();
+}));
+// Жылдам жазба
+$('#btn-quick-post').addEventListener('click',()=>{
+let t=$('#quick-post').value.trim(); if(!t) return toast('Алдымен бірдеңе жазыңыз');
+DB.posts.unshift({id:Date.now(),user:DB.me?.name||'Қонақ',rel:'Отбасы',time:'Қазір',text:t,type:'family',img:'',likes:0,liked:false,comments:[]}); save(); $('#quick-post').value=''; renderFeed(); toast('Жарияланды! 🎉');
+});
+$('#btn-quick-photo').addEventListener('click',()=>{ show('upload'); toast('Фото таңдаңыз 📷'); });
+$('#btn-quick-video').addEventListener('click',()=>{ show('upload'); toast('Видео таңдаңыз 🎥'); });
+// Туыс қосу
+$('#btn-add-fam').addEventListener('click',()=>{
+let n=prompt('Туыстың аты:'); if(!n)return; let r=prompt('Кім болады? (Мысалы: Аға / Әпке / Нағашы)'); DB.family.push({name:n,rel:r||'Туыс',phone:''}); save(); renderFamily(); toast('Туыс қосылды ❤️');
+});
+$('#fam-search').addEventListener('input',renderFamily);
+// Жариялау
+let upUrl='', upIsVideo=false;
+$('#up-file').addEventListener('change',e=>{
+let f=e.target.files[0]; if(!f)return; upUrl=URL.createObjectURL(f); upIsVideo=f.type.startsWith('video');
+$('#up-preview').innerHTML=upIsVideo?`<video src="${upUrl}" controls style="width:100%;border-radius:12px"></video>`:`<img src="${upUrl}" style="width:100%;border-radius:12px">`;
+});
+$('#btn-publish').addEventListener('click',()=>{
+let t=$('#up-text').value.trim(); if(!t && !upUrl) return toast('Мәтін немесе фото жазыңыз');
+DB.posts.unshift({id:Date.now(),user:DB.me?.name||'Қонақ',rel:'Отбасы',time:'Қазір',text:t||'Жаңа сурет 📷',type:$('#up-type').value,img:upIsVideo?'':upUrl,video:upIsVideo?upUrl:'',likes:0,liked:false,comments:[]});
+save(); $('#up-text').value=''; $('#up-preview').innerHTML=''; upUrl=''; show('feed'); toast('Жарияланды! 🚀');
+});
+// Чат
+$('#btn-send-msg').addEventListener('click',()=>{
+let t=$('#chat-input').value.trim(); if(!t)return; let m=DB.messages.find(x=>x.name===chatName); m.chat.push({me:true,t:t}); m.last=t; save(); $('#chat-input').value=''; renderChat(); renderMessages(); openChat(DB.messages.indexOf(m));
+});
+$('#btn-back-msg').addEventListener('click',()=>{ $('#chat-box').style.display='none'; renderMessages(); });
+// Профиль
+$('#btn-edit-prof').addEventListener('click',()=>{
+let n=prompt('Жаңа атыңыз:',DB.me.name); if(n){ DB.me.name=n; save(); renderProfile(); toast('Сақталды ✅'); }
+});
+$('#btn-logout').addEventListener('click',doLogout);
+// Бастапқы күй: егер бұрын кірген болса, бірден лентаға
+if(DB.me){ show('feed'); } else { show('login'); }
+});
 </script>
 </body>
-  </html>
+                  </html>
