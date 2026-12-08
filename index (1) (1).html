@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06141B">
+<title>TOLQYN — қысқа видео желісі</title>
+<style>
+:root{--ink:#06141B;--deep:#0B2530;--line:#163845;--sky:#00AFCA;--sun:#FEC50C;--heart:#FF4D6D;--mu:#8fa6af;--nh:calc(56px + env(safe-area-inset-bottom,0px));color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit;text-decoration:none}
+#app{max-width:480px;margin:0 auto;min-height:100%;position:relative}
+#view{min-height:100dvh;padding-bottom:var(--nh)}
+.pad{padding:14px}h1{font-size:21px;margin:0 0 12px;font-weight:800}h3{text-align:center;margin:0 0 10px;font-size:15px}
+.mut{color:var(--mu)}.grow{flex:1;min-width:0}.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:10px}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--sky)}
+.btn,.btn2{display:inline-block;text-align:center;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--sky);color:var(--ink)}.btn2{background:var(--deep);color:#fff;border:1px solid var(--line);font-weight:600}.btn:disabled{opacity:.5}
+.chip{padding:6px 13px;border-radius:18px;background:var(--deep);border:1px solid var(--line);font-size:14px}.chip.on{background:#fff;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.av{border-radius:50%;object-fit:cover;background:var(--deep);flex:0 0 auto}.av.ph{display:flex;align-items:center;justify-content:center;background:var(--sky);color:var(--ink);font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:var(--nh);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;background:var(--ink);border-top:1px solid var(--line);z-index:40}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#ffffff80}nav a.on{color:#fff}nav a i{font-style:normal;font-size:21px;line-height:1}
+nav a.plus span{width:46px;height:30px;border-radius:9px;background:var(--sun);color:var(--ink);font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.snap{height:calc(100dvh - var(--nh));overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}.snap::-webkit-scrollbar{display:none}
+.card{position:relative;height:calc(100dvh - var(--nh));scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.media{position:absolute;inset:0;display:flex}.media video{height:100%;object-fit:cover;width:100%}.media video.half,.media .v2{width:50%}
+.shade{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,#000b);pointer-events:none}
+.ovl{position:absolute;left:24px;right:24px;top:33%;text-align:center;font-size:28px;font-weight:900;text-shadow:0 2px 8px #000;pointer-events:none}
+.ppi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:70px;opacity:0;pointer-events:none;transition:.2s}.card.paused .ppi{opacity:.8}
+.hp{position:absolute;font-size:90px;pointer-events:none;animation:hp .8s ease-out forwards}
+@keyframes hp{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-140%) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hp{animation-duration:.01s}}
+.mutebtn{position:absolute;right:10px;top:12px;z-index:5;background:#0007;border-radius:20px;padding:7px 12px}
+.side{position:absolute;right:8px;bottom:24px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:15px;font-size:12px;font-weight:600;text-shadow:0 1px 3px #000}
+.side button{display:flex;flex-direction:column;align-items:center;color:#fff}.side .ic{font-size:33px;line-height:1.1}
+.side .liked .ic{color:var(--heart)}.side .saved .ic{color:var(--sun)}
+.avw{position:relative;margin-bottom:8px}.fb{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--heart);color:#fff;font-size:14px;line-height:20px;font-weight:800}.fb.on{background:#fff;color:var(--ink)}
+.info{position:absolute;left:12px;right:78px;bottom:14px;z-index:5;text-shadow:0 1px 4px #000}.info p{margin:4px 0}.tags a{color:var(--sky);margin-right:8px}.badge{color:var(--sun);font-size:12px;margin-left:8px}
+.ftop{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;pointer-events:none;text-shadow:0 1px 4px #000}.ftop *{pointer-events:auto}
+.live{background:var(--heart);border-radius:14px;padding:3px 11px;font-size:12px;font-weight:800}.logo{font-size:19px;font-weight:900;letter-spacing:-.5px}.logo b{color:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.gi{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--deep)}.gi img,.gi video{width:100%;height:100%;object-fit:cover}.gi small{position:absolute;left:5px;bottom:4px;font-size:12px;text-shadow:0 1px 3px #000}
+.empty{text-align:center;color:var(--mu);padding:50px 20px}
+#ov{position:fixed;inset:0;z-index:60;background:#0009;display:none;align-items:flex-end;justify-content:center}#ov.on{display:flex}
+.sh{width:100%;max-width:480px;max-height:78%;overflow-y:auto;background:var(--deep);border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.cm{display:flex;gap:10px;padding:8px 0}.cm.sub{margin-left:42px}.cm small{color:var(--mu)}.cm .mut button{margin-right:14px;font-size:12px;color:var(--mu)}
+.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;font-size:12px}.shg button{display:flex;flex-direction:column;align-items:center;gap:5px}.shg i{font-style:normal;width:50px;height:50px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:9px 16px;border-radius:20px;font-weight:600;z-index:80;display:none;max-width:90%;text-align:center}
+.pvw{position:relative;aspect-ratio:9/12;background:var(--deep);border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}.pvw video{height:100%;object-fit:cover;width:100%}.pvw #pd{width:50%}.pvw.duet #pv{width:50%}
+.pf{text-align:center}.pf .big{margin:0 auto 6px}.st{display:flex;justify-content:center;gap:30px;margin:14px 0}.st b{display:block;font-size:18px}.st span{font-size:12px;color:var(--mu)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:14px 0 6px}.tabs button{flex:1;padding:11px;color:var(--mu)}.tabs .on{color:#fff;border-bottom:2px solid #fff;font-weight:700}
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.chat{display:flex;flex-direction:column;height:calc(100dvh - var(--nh))}.msgs{flex:1;overflow-y:auto;padding:12px}.bub{max-width:78%;padding:8px 12px;border-radius:16px;margin:4px 0;background:var(--deep);word-break:break-word}.bub.me{margin-left:auto;background:var(--sky);color:var(--ink)}
+.chat .bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.lv{position:relative;flex:1;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fffb}.lv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.lvc{position:absolute;left:0;right:0;bottom:0;max-height:150px;overflow-y:auto;padding:10px;text-align:left;background:linear-gradient(transparent,#000c);font-size:14px}
+.setup{max-width:480px;margin:0 auto;padding:30px 20px}.setup code{background:var(--deep);padding:2px 6px;border-radius:6px;font-size:13px}.setup li{margin:8px 0}
+</style>
+</head>
+<body>
+<div id="app"><div id="view"></div>
+<nav id="nav">
+<a href="#/" data-n="feed"><i>🏠</i>Басты</a><a href="#/explore" data-n="explore"><i>🔍</i>Табу</a>
+<a href="#/upload" class="plus" data-n="upload" aria-label="Видео жүктеу"><span>+</span></a>
+<a href="#/messages" data-n="messages"><i>💬</i>Хабар</a><a href="#/me" data-n="profile"><i>👤</i>Профиль</a>
+</nav></div>
+<div id="ov"></div><div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== БАПТАУ: Supabase жобаңыздың мәндерін мұнда қойыңыз ===== */
+const SB_URL = 'https://YOUR-PROJECT.supabase.co';
+const SB_KEY = 'YOUR-ANON-KEY';
+/* ================================================================ */
+
+const OK = !SB_URL.includes('YOUR-');
+const sb = OK ? supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce' } }) : null;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const view = $('#view');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' млн' : n >= 1e3 ? (n / 1e3).toFixed(1) + ' мың' : String(n || 0);
+const FILT = { none: 'none', beauty: 'brightness(1.08) contrast(.95) saturate(1.15) blur(.4px)', vintage: 'sepia(.6) contrast(1.1) saturate(.8) hue-rotate(-10deg)', bw: 'grayscale(1) contrast(1.1)' };
+const FN = { none: 'Түпнұсқа', beauty: 'Beauty', vintage: 'Vintage', bw: 'Black-White' };
+const parseTags = t => [...new Set((t.match(/#[\p{L}\p{N}_]+/gu) || []).map(x => x.slice(1).toLowerCase()))];
+let me = null, prof = null, muted = true, V = {}, cleanup = [], CM = null, SID = null;
+
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 1900); }
+function sheet(h) { $('#ov').innerHTML = '<div class="sh">' + h + '</div>'; $('#ov').classList.add('on'); }
+function closeSheet() { $('#ov').classList.remove('on'); $('#ov').innerHTML = ''; }
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closeSheet(); });
+const need = () => { if (!me) { location.hash = '#/login'; return false; } return true; };
+const avatar = (u, n, s = 40) => u ? `<img class="av" style="width:${s}px;height:${s}px" src="${esc(u)}" alt="">` : `<div class="av ph" style="width:${s}px;height:${s}px;font-size:${s * .42}px">${esc((n || '?')[0].toUpperCase())}</div>`;
+const thumb = v => v.cover_url ? `<img src="${esc(v.cover_url)}" alt="">` : `<video src="${esc(v.video_url)}" muted preload="metadata"></video>`;
+const grid = l => `<div class="grid">${l.map(v => `<a class="gi" href="#/video/${v.id}">${thumb(v)}<small>♥ ${fmt(v.likes_count)}</small></a>`).join('')}</div>` + (l.length ? '' : '<div class="empty">Мұнда әзірге ештеңе жоқ.</div>');
+const copyText = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+
+/* ===== Деректер ===== */
+const SEL = '*, profile:profiles(username,display_name,avatar_url), music(title,artist,url), duet:videos!videos_duet_of_fkey(video_url), stitch:videos!videos_stitch_of_fkey(video_url)';
+async function hydrate(ids) {
+  if (!ids.length) return [];
+  const { data } = await sb.from('videos').select(SEL).in('id', ids);
+  const map = Object.fromEntries((data || []).map(v => [v.id, v]));
+  let L = new Set(), S = new Set(), F = new Set();
+  if (me) {
+    const [l, s, f] = await Promise.all([
+      sb.from('likes').select('video_id').eq('user_id', me.id).in('video_id', ids),
+      sb.from('saves').select('video_id').eq('user_id', me.id).in('video_id', ids),
+      sb.from('follows').select('following_id').eq('follower_id', me.id)]);
+    L = new Set((l.data || []).map(x => x.video_id)); S = new Set((s.data || []).map(x => x.video_id)); F = new Set((f.data || []).map(x => x.following_id));
+  }
+  return ids.map(i => map[i]).filter(Boolean).map(v => ({ ...v, _liked: L.has(v.id), _saved: S.has(v.id), _following: F.has(v.user_id) }));
+}
+async function fetchFeed(off) {
+  let { data, error } = await sb.rpc('recommend_feed', { p_limit: 8, p_offset: off });
+  if (error) ({ data } = await sb.from('videos').select('id').order('created_at', { ascending: false }).range(off, off + 7));
+  const ids = (data || []).map(v => v.id);
+  return { n: ids.length, videos: await hydrate(ids) };
+}
+async function loadProfile() {
+  prof = null;
+  if (me) { const { data } = await sb.from('profiles').select('*').eq('id', me.id).maybeSingle(); prof = data; }
+}
+
+/* ===== Видео карточкасы ===== */
+function card(v) {
+  V[v.id] = v;
+  const own = me && me.id === v.user_id, first = v.stitch ? v.stitch.video_url : v.video_url, u = v.profile?.username;
+  return `<section class="card" data-id="${v.id}" data-stage="${v.stitch ? 'orig' : 'own'}">
+<div class="media" data-act="tap">${v.duet ? `<video class="v2" src="${esc(v.duet.video_url)}" loop muted playsinline preload="metadata"></video>` : ''}
+<video class="v1 ${v.duet ? 'half' : ''}" src="${esc(first)}" ${v.cover_url ? `poster="${esc(v.cover_url)}"` : ''} ${v.stitch ? '' : 'loop'} ${muted || v.music ? 'muted' : ''} playsinline preload="metadata" style="filter:${FILT[v.filter] || 'none'}"></video></div>
+${v.music?.url ? `<audio src="${esc(v.music.url)}" loop ${muted ? 'muted' : ''}></audio>` : ''}
+${v.overlay_text ? `<div class="ovl">${esc(v.overlay_text)}</div>` : ''}<div class="ppi">▶</div><div class="shade"></div>
+<button class="mutebtn" data-act="mute" aria-label="Дыбыс">${muted ? '🔇' : '🔊'}</button>
+<div class="side"><div class="avw"><a href="#/profile/${esc(u)}">${avatar(v.profile?.avatar_url, u, 48)}</a>${own ? '' : `<button class="fb ${v._following ? 'on' : ''}" data-act="follow" aria-label="Жазылу">${v._following ? '✓' : '+'}</button>`}</div>
+<button data-act="like" class="${v._liked ? 'liked' : ''}" aria-label="Лайк"><b class="ic">♥</b><span class="n">${fmt(v.likes_count)}</span></button>
+<button data-act="cm" aria-label="Пікір"><b class="ic">💬</b><span class="c">${fmt(v.comments_count)}</span></button>
+<button data-act="save" class="${v._saved ? 'saved' : ''}" aria-label="Сақтау"><b class="ic">${v._saved ? '★' : '☆'}</b>Сақтау</button>
+<button data-act="share" aria-label="Бөлісу"><b class="ic">↗</b><span class="s">${fmt(v.shares_count)}</span></button></div>
+<div class="info"><a href="#/profile/${esc(u)}"><b>@${esc(u)}</b></a>${v.duet ? '<span class="badge">🎭 Дуэт</span>' : ''}${v.stitch ? '<span class="badge">✂️ Стич</span>' : ''}
+<p>${esc(v.caption)}</p><div class="tags">${(v.hashtags || []).map(t => `<a href="#/explore/${encodeURIComponent('#' + t)}">#${esc(t)}</a>`).join('')}</div>
+<div>🎵 ${v.music ? esc(v.music.title + ' — ' + v.music.artist) : 'Түпнұсқа дыбыс'}</div></div></section>`;
+}
+function bind(c) {
+  const v = V[c.dataset.id], v1 = $('.v1', c);
+  v1.defaultPlaybackRate = Number(v.speed) || 1; v1.playbackRate = v1.defaultPlaybackRate;
+  v1.addEventListener('timeupdate', () => { if (c.dataset.stage === 'orig' && v1.currentTime >= (v.stitch_end || 5)) toOwn(c); });
+  v1.addEventListener('ended', () => { if (c.dataset.stage === 'orig') toOwn(c); });
+}
+function toOwn(c) { const v = V[c.dataset.id], v1 = $('.v1', c); c.dataset.stage = 'own'; v1.src = v.video_url; v1.loop = true; v1.play().catch(() => { }); }
+function playCard(c, on) { [$('.v1', c), $('.v2', c), $('audio', c)].filter(Boolean).forEach(m => { if (on) m.play().catch(() => { }); else m.pause(); }); }
+function resetCard(c) {
+  playCard(c, false); [$('.v1', c), $('.v2', c), $('audio', c)].filter(Boolean).forEach(m => { try { m.currentTime = 0; } catch { } });
+  const v = V[c.dataset.id]; if (v.stitch && c.dataset.stage === 'own') { c.dataset.stage = 'orig'; const a = $('.v1', c); a.src = v.stitch.video_url; a.loop = false; }
+  c.classList.remove('paused');
+}
+function activate(c) {
+  $$('.card.act').forEach(x => { if (x !== c) { x.classList.remove('act'); resetCard(x); } });
+  if (c.classList.contains('act')) return;
+  c.classList.add('act'); playCard(c, true);
+  if (!c._viewed) { c._viewed = 1; sb.rpc('inc_view', { p: c.dataset.id }); }
+}
+function refresh(id) {
+  const v = V[id];
+  $$(`.card[data-id="${id}"]`).forEach(c => {
+    $('[data-act=like]', c).classList.toggle('liked', !!v._liked); $('.n', c).textContent = fmt(v.likes_count);
+    $('.c', c).textContent = fmt(v.comments_count); $('.s', c).textContent = fmt(v.shares_count);
+    const s = $('[data-act=save]', c); s.classList.toggle('saved', !!v._saved); $('.ic', s).textContent = v._saved ? '★' : '☆';
+  });
+}
+async function like(id, force) {
+  if (!need()) return; const v = V[id], on = force ? true : !v._liked; if (on === !!v._liked) return;
+  v._liked = on; v.likes_count += on ? 1 : -1; refresh(id);
+  if (on) await sb.from('likes').insert({ user_id: me.id, video_id: id }); else await sb.from('likes').delete().match({ user_id: me.id, video_id: id });
+}
+async function save(id) {
+  if (!need()) return; const v = V[id]; v._saved = !v._saved; refresh(id); toast(v._saved ? '★ Сақталды' : 'Сақтаудан алынды');
+  if (v._saved) await sb.from('saves').insert({ user_id: me.id, video_id: id }); else await sb.from('saves').delete().match({ user_id: me.id, video_id: id });
+}
+async function follow(id) {
+  if (!need()) return; const v = V[id], on = !v._following, uid = v.user_id;
+  Object.values(V).forEach(x => { if (x.user_id === uid) x._following = on; });
+  $$('.card').forEach(c => { if (V[c.dataset.id].user_id === uid) { const b = $('.fb', c); if (b) { b.classList.toggle('on', on); b.textContent = on ? '✓' : '+'; } } });
+  if (on) await sb.from('follows').insert({ follower_id: me.id, following_id: uid }); else await sb.from('follows').delete().match({ follower_id: me.id, following_id: uid });
+}
+let lastTap = 0;
+function tap(c, e) {
+  const now = Date.now(), id = c.dataset.id;
+  if (now - lastTap < 300) {
+    like(id, true); const b = c.getBoundingClientRect(), h = document.createElement('div');
+    h.className = 'hp'; h.textContent = '❤️'; h.style.left = (e.clientX - b.left) + 'px'; h.style.top = (e.clientY - b.top) + 'px'; c.appendChild(h); setTimeout(() => h.remove(), 800);
+  } else setTimeout(() => { if (Date.now() - lastTap >= 300) { c.classList.toggle('paused'); playCard(c, !c.classList.contains('paused')); } }, 300);
+  lastTap = now;
+}
+function applyMute() {
+  $$('.card').forEach(c => { $('.v1', c).muted = muted || !!V[c.dataset.id].music; const v2 = $('.v2', c); if (v2) v2.muted = true; const a = $('audio', c); if (a) a.muted = muted; $('.mutebtn', c).textContent = muted ? '🔇' : '🔊'; });
+}
+
+/* ===== Пікірлер ===== */
+async function openComments(id) {
+  SID = id; const { data } = await sb.from('comments').select('*, profile:profiles(username,avatar_url)').eq('video_id', id).order('created_at');
+  CM = { id, list: data || [], reply: null }; drawComments('');
+}
+function drawComments(txt) {
+  const { list, reply } = CM;
+  const item = (c, sub) => `<div class="cm ${sub ? 'sub' : ''}">${avatar(c.profile?.avatar_url, c.profile?.username, sub ? 28 : 34)}<div class="grow"><small>@${esc(c.profile?.username)}</small><div>${esc(c.body)}</div><div class="mut"><button data-act="creply" data-cid="${c.id}">Жауап беру</button>${me && c.user_id === me.id ? `<button data-act="cdel" data-cid="${c.id}">Өшіру</button>` : ''}</div></div></div>`;
+  const top = list.filter(c => !c.parent_id);
+  sheet(`<h3>${list.length} пікір</h3><div>${top.map(c => item(c) + list.filter(x => x.parent_id === c.id).map(x => item(x, 1)).join('')).join('') || '<div class="empty">Алғашқы пікірді сіз жазыңыз.</div>'}</div>
+${reply ? `<div class="row mut" style="margin-top:8px;justify-content:space-between"><span>@${esc(reply.profile?.username)} қолданушысына жауап</span><button data-act="cnoreply">✕</button></div>` : ''}
+<div class="row" style="margin-top:8px"><input id="ci" maxlength="500" placeholder="Пікір жазу..."><button class="btn" data-act="csend">Жіберу</button></div>`);
+  $('#ci').value = txt;
+}
+async function sendComment() {
+  if (!need()) return; const body = $('#ci').value.trim(); if (!body) return toast('Пікір жазыңыз');
+  const { error } = await sb.from('comments').insert({ video_id: CM.id, user_id: me.id, body, parent_id: CM.reply ? (CM.reply.parent_id || CM.reply.id) : null });
+  if (error) return toast(error.message);
+  V[CM.id].comments_count++; refresh(CM.id); openComments(CM.id);
+}
+
+/* ===== Бөлісу ===== */
+function openShare(id) {
+  SID = id;
+  const B = (a, i, l) => `<button data-act="${a}"><i>${i}</i>${l}</button>`;
+  sheet(`<div class="shg">${B('sh-native', '↗', 'Бөлісу')}${B('sh-copy', '🔗', 'Сілтеме')}${B('sh-repost', '🔁', 'Репост')}${B('sh-duet', '🎭', 'Дуэт')}${B('sh-stitch', '✂️', 'Стич')}${B('sh-report', '⚠️', 'Шағым')}</div>`);
+}
+const vlink = id => location.origin + location.pathname + '#/video/' + id;
+async function shareAct(a) {
+  const id = SID, v = V[id];
+  if (a === 'sh-native') { closeSheet(); if (navigator.share) { try { await navigator.share({ title: 'TOLQYN', text: v.caption, url: vlink(id) }); } catch { } } else toast((await copyText(vlink(id))) ? '🔗 Сілтеме көшірілді' : vlink(id)); }
+  else if (a === 'sh-copy') { closeSheet(); toast((await copyText(vlink(id))) ? '🔗 Сілтеме көшірілді' : vlink(id)); }
+  else if (a === 'sh-repost') { if (!need()) return closeSheet(); closeSheet(); const { error } = await sb.from('reposts').insert({ user_id: me.id, video_id: id }); if (!error) { v.shares_count++; refresh(id); } toast(error ? 'Бұрын репост жасалған' : '🔁 Репост жасалды'); }
+  else if (a === 'sh-duet' || a === 'sh-stitch') { closeSheet(); if (need()) location.hash = '#/upload/' + a.slice(3) + '/' + id; }
+  else if (a === 'sh-report') sheet('<h3>Шағымдану себебі</h3><div class="col">' + ['Спам', 'Орынсыз мазмұн', 'Зорлық-зомбылық', 'Авторлық құқық', 'Басқа'].map(r => `<button class="btn2" data-act="report" data-r="${r}">${r}</button>`).join('') + '</div>');
+}
+
+/* ===== Click / keyboard ===== */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, c = b.closest('.card'), id = c && c.dataset.id;
+  if (a === 'tap') return tap(c, e);
+  if (a === 'mute') { muted = !muted; applyMute(); return toast(muted ? 'Дыбыс өшірулі' : 'Дыбыс қосулы'); }
+  if (a === 'like') return like(id); if (a === 'save') return save(id); if (a === 'follow') return follow(id);
+  if (a === 'cm') return openComments(id); if (a === 'share') return openShare(id);
+  if (a === 'csend') return sendComment();
+  if (a === 'creply') { CM.reply = CM.list.find(x => x.id === b.dataset.cid); return drawComments($('#ci').value); }
+  if (a === 'cnoreply') { CM.reply = null; return drawComments($('#ci').value); }
+  if (a === 'cdel') { await sb.from('comments').delete().eq('id', b.dataset.cid); V[CM.id].comments_count = Math.max(0, V[CM.id].comments_count - 1); refresh(CM.id); return openComments(CM.id); }
+  if (a.startsWith('sh-')) return shareAct(a);
+  if (a === 'report') { if (!need()) return closeSheet(); await sb.from('reports').insert({ user_id: me.id, video_id: SID, reason: b.dataset.r }); closeSheet(); return toast('Шағым жіберілді. Рахмет!'); }
+});
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.id === 'ci') sendComment(); if (e.target.id === 'mi') $('#ms')?.click(); if (e.target.id === 'li') $('#ls')?.click(); });
+
+/* ===== Беттер ===== */
+async function pageFeed() {
+  view.innerHTML = `<div style="position:relative"><div class="ftop"><a class="live" href="#/live">● LIVE</a><span class="logo">tolqyn<b>~</b></span><a href="#/explore" aria-label="Іздеу" style="font-size:21px">🔍</a></div><div class="snap" id="fd"></div></div>`;
+  const box = $('#fd'); let off = 0, busy = false, done = false, total = 0;
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { activate(en.target); if ([...box.children].indexOf(en.target) >= box.children.length - 3) more(); } }), { root: box, threshold: .7 });
+  cleanup.push(() => io.disconnect());
+  async function more() {
+    if (busy || done) return; busy = true;
+    const { n, videos } = await fetchFeed(off); off += n; if (!n) done = true;
+    videos.filter(v => !box.querySelector(`[data-id="${v.id}"]`)).forEach(v => { box.insertAdjacentHTML('beforeend', card(v)); const c = box.lastElementChild; bind(c); io.observe(c); total++; });
+    if (!total) box.innerHTML = `<div class="empty" style="padding-top:35%"><div style="font-size:50px">🌊</div><p><b>Лента әзірге бос</b></p><p>Алғашқы видеоңызды жүктеңіз.</p><a class="btn" href="#/upload">Видео жүктеу</a></div>`;
+    busy = false;
+  }
+  await more();
+}
+async function pageVideo(id) {
+  const [v] = await hydrate([id]);
+  if (!v) return view.innerHTML = '<div class="empty">Видео табылмады немесе өшірілген.</div>';
+  view.innerHTML = card(v); const c = $('.card'); bind(c); activate(c);
+}
+async function pageExplore(q0) {
+  q0 = q0 ? decodeURIComponent(q0) : '';
+  view.innerHTML = `<div class="pad"><input id="q" value="${esc(q0)}" placeholder="Видео, қолданушы немесе #хэштег"><div id="tg"></div><div id="us" class="row" style="overflow-x:auto;margin:10px 0"></div><div id="rs"></div></div>`;
+  const q = $('#q'); let t;
+  const { data: tags } = await sb.rpc('trending_tags');
+  const drawTags = () => { $('#tg').innerHTML = q.value || !(tags || []).length ? '' : `<div style="margin:12px 0 6px;font-weight:700;font-size:14px">Трендтегі хэштегтер</div><div class="chips">${tags.map(x => `<button class="chip" data-tag="${esc(x.tag)}">#${esc(x.tag)} <span class="mut">${x.cnt}</span></button>`).join('')}</div>`; };
+  async function run() {
+    const s = q.value.trim(); drawTags();
+    let qq = sb.from('videos').select('id,cover_url,video_url,likes_count');
+    if (s.startsWith('#')) qq = qq.contains('hashtags', [s.slice(1).toLowerCase()]); else if (s) qq = qq.ilike('caption', `%${s}%`);
+    const { data } = await qq.order('likes_count', { ascending: false }).limit(30); $('#rs').innerHTML = grid(data || []);
+    if (s && !s.startsWith('#')) { const { data: u } = await sb.from('profiles').select('username,avatar_url').ilike('username', `%${s}%`).limit(6); $('#us').innerHTML = (u || []).map(p => `<a href="#/profile/${esc(p.username)}" style="text-align:center;font-size:12px">${avatar(p.avatar_url, p.username, 52)}<br>@${esc(p.username)}</a>`).join(''); } else $('#us').innerHTML = '';
+  }
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 300); });
+  $('#tg').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (b) { q.value = '#' + b.dataset.tag; run(); } });
+  run();
+}
+async function pageUpload(mode, pid) {
+  if (!need()) return;
+  let file = null, cover = null, filter = 'none', speed = 1, dur = 0, duet = null, stitch = null, end = 5;
+  if (mode && pid) { const { data } = await sb.from('videos').select('id,video_url').eq('id', pid).maybeSingle(); if (mode === 'duet') duet = data; else stitch = data; }
+  const { data: ms } = await sb.from('music').select('*');
+  view.innerHTML = `<div class="pad col"><h1>${duet ? '🎭 Дуэт жасау' : stitch ? '✂️ Стич жасау' : 'Жаңа видео'}</h1>
+<div class="pvw ${duet ? 'duet' : ''}">${duet ? `<video id="pd" src="${esc(duet.video_url)}" muted loop autoplay playsinline></video>` : ''}<video id="pv" controls loop muted playsinline style="display:none"></video><span id="pe" class="mut">Видео таңдалмаған</span><div id="po" class="ovl" style="font-size:24px"></div></div>
+<div class="row"><label class="btn2 grow">📁 Файл таңдау<input type="file" id="f1" accept="video/*" hidden></label><label class="btn2 grow">🎥 Камерамен<input type="file" id="f2" accept="video/*" capture="environment" hidden></label></div>
+${stitch ? `<div class="btn2" style="text-align:left">Түпнұсқадан алынатын үзінді: <b id="ev">5 сек</b><input type="range" id="en" min="1" max="5" value="5"><video src="${esc(stitch.video_url)}" muted controls playsinline style="max-height:150px;width:100%;margin-top:8px;border-radius:8px"></video></div>` : ''}
+<div id="opts" hidden class="col"><div><b>Сүзгі</b><div class="chips" id="fl" style="margin-top:6px">${Object.keys(FILT).map(k => `<button class="chip ${k === 'none' ? 'on' : ''}" data-f="${k}">${FN[k]}</button>`).join('')}</div></div>
+<div><b>Жылдамдық</b><div class="chips" id="sp" style="margin-top:6px">${[0.5, 1, 2].map(s => `<button class="chip ${s === 1 ? 'on' : ''}" data-s="${s}">${s}x</button>`).join('')}</div></div>
+<div><b>Обложка</b><input type="range" id="sk" min="0" max="1" step="0.1" value="0" style="margin-top:6px"><div class="row" style="margin-top:6px"><button class="btn2" id="gb">Осы кадрды алу</button><label class="btn2">Сурет жүктеу<input type="file" id="cf" accept="image/*" hidden></label><img id="cp" style="height:56px;border-radius:6px;display:none" alt="Обложка"></div></div></div>
+<input id="tx" maxlength="60" placeholder="Видеоға мәтін қосу"><textarea id="cap" rows="3" maxlength="300" placeholder="Сипаттама жазыңыз... #қазақстан #алматы"></textarea><div id="ht" style="color:var(--sky)"></div>
+<select id="mu"><option value="">🎵 Түпнұсқа дыбыс</option>${(ms || []).map(m => `<option value="${m.id}">${esc(m.title)} — ${esc(m.artist)}</option>`).join('')}</select>
+<div id="er" style="color:var(--sun)"></div><button class="btn" id="pb">Жариялау</button></div>`;
+  const pv = $('#pv');
+  const pick = ev => { const f = ev.target.files[0]; if (!f) return; file = f; pv.src = URL.createObjectURL(f); pv.style.display = 'block'; $('#pe').hidden = true; $('#opts').hidden = false; cover = null; $('#cp').style.display = 'none'; pv.playbackRate = speed; };
+  $('#f1').onchange = pick; $('#f2').onchange = pick;
+  pv.onloadedmetadata = () => { dur = pv.duration || 0; $('#sk').max = dur; pv.playbackRate = speed; };
+  $('#sk').oninput = e => { pv.pause(); pv.currentTime = Number(e.target.value); };
+  const setCover = b => { cover = b; const p = $('#cp'); p.src = URL.createObjectURL(b); p.style.display = 'block'; };
+  $('#gb').onclick = () => { if (!pv.videoWidth) return; const c = document.createElement('canvas'); c.width = pv.videoWidth; c.height = pv.videoHeight; const x = c.getContext('2d'); x.filter = FILT[filter]; x.drawImage(pv, 0, 0); c.toBlob(b => b && setCover(b), 'image/jpeg', .85); };
+  $('#cf').onchange = e => { if (e.target.files[0]) setCover(e.target.files[0]); };
+  $('#fl').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; $$('#fl .chip').forEach(x => x.classList.toggle('on', x === b)); pv.style.filter = FILT[filter]; };
+  $('#sp').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; speed = Number(b.dataset.s); $$('#sp .chip').forEach(x => x.classList.toggle('on', x === b)); pv.playbackRate = speed; };
+  $('#tx').oninput = e => $('#po').textContent = e.target.value;
+  $('#cap').oninput = e => $('#ht').textContent = parseTags(e.target.value).map(t => '#' + t).join('  ');
+  if (stitch) $('#en').oninput = e => { end = Number(e.target.value); $('#ev').textContent = end + ' сек'; };
+  $('#pb').onclick = async () => {
+    const er = $('#er'); er.textContent = ''; if (!file) return er.textContent = 'Алдымен видео таңдаңыз'; if (!prof) return er.textContent = 'Профиль жүктелуде, қайталап көріңіз';
+    const btn = $('#pb'); btn.disabled = true; btn.textContent = 'Жүктелуде...';
+    try {
+      const ts = Date.now(), ext = (file.name.split('.').pop() || 'mp4').toLowerCase(), vp = `${me.id}/${ts}.${ext}`;
+      let { error } = await sb.storage.from('videos').upload(vp, file, { contentType: file.type }); if (error) throw error;
+      const video_url = sb.storage.from('videos').getPublicUrl(vp).data.publicUrl; let cover_url = null;
+      if (cover) { const cp = `${me.id}/${ts}.jpg`; ({ error } = await sb.storage.from('covers').upload(cp, cover, { contentType: 'image/jpeg' })); if (error) throw error; cover_url = sb.storage.from('covers').getPublicUrl(cp).data.publicUrl; }
+      const cap = $('#cap').value;
+      ({ error } = await sb.from('videos').insert({ user_id: me.id, video_url, cover_url, caption: cap, hashtags: parseTags(cap), music_id: $('#mu').value || null, filter, speed, overlay_text: $('#tx').value || null, duet_of: duet?.id || null, stitch_of: stitch?.id || null, stitch_end: stitch ? end : null }));
+      if (error) throw error;
+      location.hash = '#/profile/' + prof.username;
+    } catch (e) { er.textContent = e.message || 'Жүктеу сәтсіз болды'; btn.disabled = false; btn.textContent = 'Жариялау'; }
+  };
+}
+async function pageProfile(name) {
+  name = decodeURIComponent(name || '');
+  const { data: p } = await sb.from('profiles').select('*').eq('username', name).maybeSingle();
+  if (!p) return view.innerHTML = `<div class="empty">@${esc(name)} қолданушысы табылмады.</div>`;
+  const cols = 'id,cover_url,video_url,likes_count';
+  const [a, b, c, d] = await Promise.all([
+    sb.from('videos').select(cols).eq('user_id', p.id).order('created_at', { ascending: false }),
+    sb.from('likes').select(`video:videos(${cols})`).eq('user_id', p.id).order('created_at', { ascending: false }),
+    sb.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', p.id),
+    sb.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', p.id)]);
+  const vids = a.data || [], liked = (b.data || []).map(x => x.video).filter(Boolean), likes = vids.reduce((s, v) => s + (v.likes_count || 0), 0);
+  let fol = false, followers = c.count || 0; const mine = me && me.id === p.id;
+  if (me && !mine) { const { data } = await sb.from('follows').select('follower_id').eq('follower_id', me.id).eq('following_id', p.id).maybeSingle(); fol = !!data; }
+  view.innerHTML = `<div class="pad pf"><div class="big">${avatar(p.avatar_url, p.username, 88)}</div><b style="font-size:18px">${esc(p.display_name || p.username)}</b><div class="mut">@${esc(p.username)}</div>
+<div class="st"><div><b>${d.count || 0}</b><span>Жазылым</span></div><div><b id="fc">${followers}</b><span>Жазылушы</span></div><div><b>${likes}</b><span>Лайк</span></div></div>
+<div class="row" style="justify-content:center">${mine ? '<a class="btn2" href="#/settings">Профильді өзгерту</a>' : `<button class="${fol ? 'btn2' : 'btn'}" id="fb">${fol ? 'Жазылғансыз' : 'Жазылу'}</button><a class="btn2" href="#/messages/${esc(p.username)}">Хабар жазу</a>`}</div>
+${p.bio ? `<p style="max-width:300px;margin:12px auto 0">${esc(p.bio)}</p>` : ''}
+<div class="tabs"><button class="on" data-t="v">Видеолар</button><button data-t="l">♥ Ұнаған</button></div><div id="gr">${grid(vids)}</div></div>`;
+  $('.tabs').onclick = e => { const t = e.target.closest('[data-t]'); if (!t) return; $$('.tabs button').forEach(x => x.classList.toggle('on', x === t)); $('#gr').innerHTML = grid(t.dataset.t === 'v' ? vids : liked); };
+  const fb = $('#fb'); if (fb) fb.onclick = async () => {
+    if (!need()) return; fol = !fol; followers += fol ? 1 : -1; fb.className = fol ? 'btn2' : 'btn'; fb.textContent = fol ? 'Жазылғансыз' : 'Жазылу'; $('#fc').textContent = followers;
+    if (fol) await sb.from('follows').insert({ follower_id: me.id, following_id: p.id }); else await sb.from('follows').delete().match({ follower_id: me.id, following_id: p.id });
+  };
+}
+async function pageMessages(to) {
+  if (!need()) return;
+  if (to) return chat(decodeURIComponent(to));
+  const { data } = await sb.from('messages').select('sender_id,receiver_id,body').or(`sender_id.eq.${me.id},receiver_id.eq.${me.id}`).order('created_at', { ascending: false }).limit(200);
+  const ids = [], last = {}; (data || []).forEach(m => { const o = m.sender_id === me.id ? m.receiver_id : m.sender_id; if (!last[o]) { last[o] = m.body; ids.push(o); } });
+  const { data: ps } = ids.length ? await sb.from('profiles').select('id,username,avatar_url').in('id', ids) : { data: [] };
+  view.innerHTML = `<div class="pad"><h1>Хабарлар</h1>${ids.map(i => (ps || []).find(p => p.id === i)).filter(Boolean).map(p => `<a class="li" href="#/messages/${esc(p.username)}">${avatar(p.avatar_url, p.username, 46)}<div class="grow"><b>@${esc(p.username)}</b><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(last[p.id])}</div></div></a>`).join('') || '<div class="empty">Чат жоқ. Профильден «Хабар жазу» батырмасын басыңыз.</div>'}</div>`;
+}
+async function chat(name) {
+  const { data: p } = await sb.from('profiles').select('id,username,avatar_url').eq('username', name).maybeSingle();
+  if (!p) return view.innerHTML = '<div class="empty">Қолданушы табылмады.</div>';
+  view.innerHTML = `<div class="chat"><div class="row" style="padding:12px;border-bottom:1px solid var(--line)"><a href="#/messages">←</a>${avatar(p.avatar_url, p.username, 32)}<b>@${esc(p.username)}</b></div><div class="msgs" id="ms2"></div><div class="bar"><input id="mi" maxlength="1000" placeholder="Хабар жазу..."><button class="btn" id="ms">➤</button></div></div>`;
+  const draw = l => { const m = $('#ms2'); m.innerHTML = l.map(x => `<div class="bub ${x.sender_id === me.id ? 'me' : ''}">${esc(x.body)}</div>`).join('') || '<div class="empty">Сәлем жазыңыз 👋</div>'; m.scrollTop = m.scrollHeight; };
+  let list = []; const load = async () => { const { data } = await sb.from('messages').select('*').or(`and(sender_id.eq.${me.id},receiver_id.eq.${p.id}),and(sender_id.eq.${p.id},receiver_id.eq.${me.id})`).order('created_at'); list = data || []; draw(list); };
+  await load();
+  const ch = sb.channel('dm-' + p.id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `receiver_id=eq.${me.id}` }, load).subscribe(); cleanup.push(() => sb.removeChannel(ch));
+  $('#ms').onclick = async () => { const i = $('#mi'), body = i.value.trim(); if (!body) return; i.value = ''; const { data, error } = await sb.from('messages').insert({ sender_id: me.id, receiver_id: p.id, body }).select().single(); if (error) return toast(error.message); list.push(data); draw(list); };
+}
+async function pageLive() {
+  let streams = [], cur = null, host = false, media = null, ch = null;
+  async function list() {
+    const { data } = await sb.from('live_streams').select('*, host:profiles(username,avatar_url)').eq('is_live', true).order('created_at', { ascending: false }); streams = data || [];
+    view.innerHTML = `<div class="pad"><h1>Тікелей эфир</h1><div class="row" style="margin-bottom:16px"><input id="lt" placeholder="Эфир атауы"><button class="btn" id="lb" style="white-space:nowrap">● Бастау</button></div>
+${streams.map(s => `<button class="li" data-join="${s.id}">${avatar(s.host?.avatar_url, s.host?.username, 46)}<div class="grow"><b>${esc(s.title)}</b><div class="mut">@${esc(s.host?.username)}</div></div><span class="live">LIVE</span></button>`).join('') || '<div class="empty">Қазір тікелей эфир жоқ. Алғашқы болып бастаңыз!</div>'}</div>`;
+    $('#lb').onclick = start; $$('[data-join]').forEach(b => b.onclick = () => { cur = streams.find(s => s.id === b.dataset.join); host = false; room(); });
+  }
+  async function start() {
+    if (!need()) return;
+    try { media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true }); } catch { return toast('Камера мен микрофонға рұқсат беріңіз'); }
+    const { data, error } = await sb.from('live_streams').insert({ host_id: me.id, title: $('#lt').value.trim() || 'Тікелей эфир' }).select('*, host:profiles(username,avatar_url)').single();
+    if (error) { media.getTracks().forEach(t => t.stop()); return toast(error.message); }
+    cur = data; host = true; room();
+  }
+  async function stop() { media?.getTracks().forEach(t => t.stop()); media = null; if (cur && host) await sb.from('live_streams').update({ is_live: false }).eq('id', cur.id); if (ch) sb.removeChannel(ch); ch = null; cur = null; host = false; list(); }
+  async function room() {
+    view.innerHTML = `<div class="chat"><div class="lv">${host ? '<video id="lc" autoplay muted playsinline></video>' : `<div>${avatar(cur.host?.avatar_url, cur.host?.username, 72)}<p><b>@${esc(cur.host?.username)}</b></p><p style="font-size:13px">Бейне трансляция үшін WebRTC қызметін (LiveKit немесе Agora) қосу керек. Чат қазір жұмыс істейді.</p></div>`}
+<span class="live" style="position:absolute;left:12px;top:12px">● LIVE</span><button class="chip" id="lx" style="position:absolute;right:12px;top:12px">${host ? 'Эфирді аяқтау' : 'Шығу'}</button><div class="lvc" id="lm"></div></div>
+<div class="bar"><input id="li" maxlength="300" placeholder="Чатқа жазу..."><button class="btn" id="ls">➤</button></div></div>`;
+    if (host) $('#lc').srcObject = media;
+    $('#lx').onclick = stop;
+    const load = async () => { const { data } = await sb.from('live_messages').select('*, profile:profiles(username)').eq('stream_id', cur.id).order('created_at').limit(100); const m = $('#lm'); if (!m) return; m.innerHTML = (data || []).map(x => `<div><b style="color:var(--sky)">@${esc(x.profile?.username)}</b> ${esc(x.body)}</div>`).join(''); m.scrollTop = m.scrollHeight; };
+    load(); ch = sb.channel('live-' + cur.id).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'live_messages', filter: `stream_id=eq.${cur.id}` }, load).subscribe();
+    $('#ls').onclick = async () => { if (!need()) return; const i = $('#li'), body = i.value.trim(); if (!body) return; i.value = ''; await sb.from('live_messages').insert({ stream_id: cur.id, user_id: me.id, body }); };
+  }
+  cleanup.push(() => { media?.getTracks().forEach(t => t.stop()); if (ch) sb.removeChannel(ch); if (cur && host) sb.from('live_streams').update({ is_live: false }).eq('id', cur.id).then(() => { }); });
+  list();
+}
+async function pageSettings() {
+  if (!need()) return; if (!prof) await loadProfile(); const f = { ...prof };
+  view.innerHTML = `<div class="pad col"><h1>Профильді өзгерту</h1><label class="row"><span id="aw">${avatar(f.avatar_url, f.username, 72)}</span><span class="btn2">Аватар жүктеу</span><input type="file" id="af" accept="image/*" hidden></label>
+<input id="un" value="${esc(f.username)}" placeholder="Қолданушы аты (username)"><input id="dn" value="${esc(f.display_name || '')}" placeholder="Көрсетілетін аты"><textarea id="bi" rows="3" maxlength="160" placeholder="Өзіңіз туралы">${esc(f.bio || '')}</textarea>
+<div id="er" style="color:var(--sun)"></div><button class="btn" id="sv">Сақтау</button><button class="btn2" id="so">Шығу</button></div>`;
+  $('#af').onchange = async e => { const file = e.target.files[0]; if (!file) return; const path = `${me.id}/avatar-${Date.now()}.jpg`; const { error } = await sb.storage.from('avatars').upload(path, file, { contentType: file.type }); if (error) return $('#er').textContent = error.message; f.avatar_url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl; $('#aw').innerHTML = avatar(f.avatar_url, f.username, 72); };
+  $('#sv').onclick = async () => {
+    const un = $('#un').value.trim().toLowerCase(); if (!/^[a-z0-9_.]{3,20}$/.test(un)) return $('#er').textContent = 'Қолданушы аты: 3–20 таңба, тек латын әріптері, сан, _ және .';
+    const { error } = await sb.from('profiles').update({ username: un, display_name: $('#dn').value, bio: $('#bi').value, avatar_url: f.avatar_url || null }).eq('id', me.id);
+    if (error) return $('#er').textContent = error.code === '23505' ? 'Бұл ат бос емес' : error.message;
+    await loadProfile(); location.hash = '#/profile/' + un;
+  };
+  $('#so').onclick = async () => { await sb.auth.signOut(); };
+}
+function pageLogin() {
+  let phone = '+7', sent = false;
+  const draw = (msg = '') => {
+    view.innerHTML = `<div class="pad col" style="min-height:100dvh;justify-content:center"><div style="text-align:center;font-size:40px;font-weight:900;letter-spacing:-1px">tolqyn<b style="color:var(--sky)">~</b></div><p class="mut" style="text-align:center;margin:0 0 14px">Қазақстанның қысқа видео желісі</p>
+<input id="ph" type="tel" inputmode="tel" value="${esc(phone)}" placeholder="+7 7XX XXX XX XX" ${sent ? 'disabled' : ''}>${sent ? '<input id="cd" inputmode="numeric" placeholder="SMS-тегі код" autofocus>' : ''}
+${sent ? '<button class="btn" id="vb">Кіру</button><button class="btn2" id="rb">Нөмірді өзгерту</button>' : '<button class="btn" id="sb2">Код алу</button>'}
+<div class="mut" style="text-align:center">немесе</div><button class="btn2" id="gb">Google арқылы кіру</button><p style="color:var(--sun);text-align:center;margin:0">${esc(msg)}</p><p class="mut" style="text-align:center;font-size:12px;margin:0">Алғаш кіргенде тіркелу автоматты түрде жүреді.</p></div>`;
+    const norm = () => $('#ph').value.replace(/\s/g, '');
+    if ($('#sb2')) $('#sb2').onclick = async () => { phone = norm(); const { error } = await sb.auth.signInWithOtp({ phone }); if (error) draw('Код жіберілмеді: ' + error.message); else { sent = true; draw('SMS арқылы код жіберілді.'); } };
+    if ($('#vb')) $('#vb').onclick = async () => { const { error } = await sb.auth.verifyOtp({ phone, token: $('#cd').value.trim(), type: 'sms' }); if (error) draw('Код қате немесе мерзімі өткен.'); };
+    if ($('#rb')) $('#rb').onclick = () => { sent = false; draw(); };
+    $('#gb').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  };
+  draw();
+}
+function pageSetup() {
+  $('#nav').style.display = 'none';
+  view.innerHTML = `<div class="setup"><h1>TOLQYN — баптау керек</h1><p>Файлдың жоғарғы жағындағы <code>SB_URL</code> және <code>SB_KEY</code> мәндерін өз Supabase жобаңызбен ауыстырыңыз.</p><ol>
+<li><a href="https://supabase.com" style="color:var(--sky)">supabase.com</a> сайтында жоба ашыңыз.</li><li>SQL Editor-да <code>schema.sql</code> файлын іске қосыңыз (Next.js жобасындағы <code>supabase/schema.sql</code>).</li>
+<li>Authentication → Providers: <b>Phone</b> (SMS провайдері) және <b>Google</b> қосыңыз.</li><li>URL Configuration: Site URL мен Redirect URLs-ке сайт мекенжайыңызды қосыңыз (мысалы, GitHub Pages сілтемесі).</li>
+<li>Project Settings → API ішінен <b>Project URL</b> және <b>anon public</b> кілтін көшіріңіз.</li><li>Файлды сақтап, GitHub Pages-ке <code>index.html</code> ретінде жүктеңіз.</li></ol></div>`;
+}
+
+/* ===== Роутер ===== */
+async function route() {
+  cleanup.forEach(f => { try { f(); } catch { } }); cleanup = []; closeSheet(); V = {};
+  if (!OK) return pageSetup();
+  const [, a = '', b, c] = location.hash.split('/');
+  $('#nav').style.display = a === 'login' ? 'none' : 'flex';
+  const key = a === '' ? 'feed' : a === 'me' || a === 'profile' || a === 'settings' ? 'profile' : a;
+  $$('#nav a').forEach(x => x.classList.toggle('on', x.dataset.n === key));
+  view.scrollTop = 0; window.scrollTo(0, 0);
+  try {
+    if (a === '') await pageFeed();
+    else if (a === 'explore') await pageExplore(b);
+    else if (a === 'upload') await pageUpload(b, c);
+    else if (a === 'video') await pageVideo(b);
+    else if (a === 'profile') await pageProfile(b);
+    else if (a === 'me') { if (!me) location.hash = '#/login'; else if (prof) location.replace('#/profile/' + prof.username); else view.innerHTML = '<div class="empty">Профиль жүктелуде...</div>'; }
+    else if (a === 'messages') await pageMessages(b);
+    else if (a === 'live') await pageLive();
+    else if (a === 'settings') await pageSettings();
+    else if (a === 'login') me ? (location.hash = '#/') : pageLogin();
+    else location.hash = '#/';
+  } catch (e) { console.error(e); view.innerHTML = '<div class="empty">Қате шықты. Беттi жаңартып көріңіз.<br><small>' + esc(e.message || e) + '</small></div>'; }
+}
+window.addEventListener('hashchange', route);
+(async function init() {
+  if (!OK) return route();
+  const { data } = await sb.auth.getSession(); me = data.session?.user || null; await loadProfile();
+  sb.auth.onAuthStateChange(async (ev, s) => {
+    const nu = s?.user || null; if ((nu?.id || null) === (me?.id || null)) return;
+    me = nu; await loadProfile(); if (!me) location.hash = '#/login'; else if (location.hash.startsWith('#/login')) location.hash = '#/'; route();
+  });
+  route();
+})();
+</script>
+</body>
+</html>
